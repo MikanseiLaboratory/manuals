@@ -62,7 +62,7 @@
 - **vMix モード**
   - vMix 29以降  
     - v28以前のvMixでは、`Stinger5～8`、`OverlayInput5～8`、Mixの選択や一部のTransitionに対応していない可能性があります。
-  - (USB接続) USB CDC-NCMに対応したWindows（Windows 10 Version 1903以降、Windows 11）
+  - (USB接続) USB CDC-NCMに対応したWindows 11
   - (USB接続) データ転送可能なUSB-Cケーブル(USB 1.1 Full-speed)
   - (LAN接続) 100BASE-TX（100Mbps）規格に対応したネットワーク
     - 10GBASE-T / 2.5GBASE-T のポートではリンクしないことがあります（[3.1](#section-3-1)）。
