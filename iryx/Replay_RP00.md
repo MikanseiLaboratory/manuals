@@ -51,7 +51,7 @@ vMixの状態取得および操作をTCP API経由で行うための評価用試
 
 - vMix 29 Pro Edition
   - 4K以下のEditionや古いバージョンでは、Angleの変更やChannel切り替えに対応していない可能性があります
-- (USBモード) USB CDC-NCMに対応したWindows（Windows 10 Version 1903以降、Windows 11）
+- (USBモード) USB CDC-NCMに対応したWindows 11
 - (USBモード) データ転送可能なUSB-Cケーブル(USB 1.1 Full-speed)
 - (LANモード) 100BASE-TX（100Mbps）規格に対応したネットワーク
   - 本機のLANは 100BASE-TX までの対応です。10GBASE-T / 2.5GBASE-T のポートに直接接続すると、オートネゴシエーションが成立せずリンクしない、または接続が不安定になることがあります。1000BASE-T 以下のポートに接続するか、スイッチ側のポート速度を 100Mbps 固定にしてください。
