@@ -35,7 +35,7 @@
 本製品は、vMix または Blackmagic ATEM のトランジション制御に特化したコントローラーです。  
 1 台で **vMix モード**と **ATEM モード**のどちらか一方として動作し、起動時に保存されたモードが使われます。
 
-- **vMix モード**: vMix を TCP API 経由で制御します。
+- **vMix モード**: vMix をネットワーク経由で制御します。
 - **ATEM モード**: Blackmagic ATEM をネットワーク経由で制御します。Cut / Auto / Preview / Program を操作できます。
 
 開発者と合意があった企業・個人に限定して頒布しています。  
@@ -62,7 +62,7 @@
 - **vMix モード**
   - vMix 29以降  
     - v28以前のvMixでは、`Stinger5～8`、`OverlayInput5～8`、Mixの選択や一部のTransitionに対応していない可能性があります。
-  - (USB接続) USB CDC-NCMに対応したWindows 11
+  - (USB接続) Windows 11
   - (USB接続) データ転送可能なUSB-Cケーブル(USB 1.1 Full-speed)
   - (LAN接続) 100BASE-TX（100Mbps）規格に対応したネットワーク
     - 10GBASE-T / 2.5GBASE-T のポートではリンクしないことがあります（[3.1](#section-3-1)）。
@@ -80,7 +80,7 @@
 | :--- | :--- | :--- |
 | LANポート | 背面 | 有線LAN通信（100BASE-TXまで）、および PoE 給電 |
 | USB-Cポート（給電専用） | 本体上部（LANポートに近い側） | 電源供給専用（データ通信には非対応） |
-| USB-Cポート（データ通信 & 給電用） | 本体上部（LANポートから2番目） | PCとのUSB接続（CDC-NCM / ストレージ）および本体への給電 |
+| USB-Cポート（データ通信 & 給電用） | 本体上部（LANポートから2番目） | PCとのUSB接続（ネットワークアダプター / USBストレージ）および本体への給電 |
 | USBポート（ハブパススルー） | 本体左側面 | PCに接続したときUSBハブとして機能 |
 
 - PoE対応のスイッチングハブ等に接続する場合は、LANケーブル1本で通信と給電をまかなえます。
@@ -347,8 +347,6 @@ vMix モードの `Cut mode`、`Cut: when`、`Auto duration`、`Custom button fu
 <a id="section-4-8"></a>
 
 ### 4.8 キー LED
-
-ボタンの裏には WS2812 LED が 9 個入っています。
 
 | モード | キー | 点灯 |
 | :--- | :--- | :--- |
