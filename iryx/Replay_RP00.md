@@ -76,7 +76,7 @@ PCと本機を、データ転送対応のUSBケーブルで接続してくださ
 LAN搭載モデルで、接続方法がLANに設定されている場合に限ります。  
 本機にUSBで給電し、LANケーブルを接続してください。DHCP対応環境の場合、自動的にIPが設定されます。  
 接続先のvMixのIPは保存領域に記録された値が使われます。  
-DHCP サーバが無い環境では、約 30 秒待ったあと自動的に `192.168.1.100/24`（ゲートウェイ `192.168.1.1`）にフォールバックします。起動自体は待たされません。vMix 用 PC と同じサブネットで使う場合は、Settings から LAN を Static に切り替え、Static IP を編集してください（ゲートウェイは `.1` 固定）。
+DHCPの取得中はメイン画面に `DHCP: waiting for a lease`（黄色）が表示され、DHCP サーバが無い環境では約 30 秒待ったあと自動的に `192.168.1.100/24`（ゲートウェイ `192.168.1.1`）にフォールバックし、`DHCP failed - static IP`（赤色）と表示されます。起動自体は待たされません。DHCPの再試行は起動時のみ行われるため、後からケーブルやルーターを繋いだ場合は本体を再起動してください。vMix 用 PC と同じサブネットで使う場合は、Settings から LAN を Static に切り替え、Static IP を編集してください（ゲートウェイは `.1` 固定）。
 
 <a id="section-4-2"></a>
 
@@ -87,12 +87,13 @@ DHCP サーバが無い環境では、約 30 秒待ったあと自動的に `192
 | 表示行 | 内容 | 補足 |
 | :--- | :--- | :--- |
 | （見出し） | `Iryx Replay` | 製品名 |
-| Status | `connected` / `disconnected` | vMixとの接続状態 |
+| Status | `TCP: connected` / `TCP: disconnected` | vMixとの接続状態 |
 | Target | `vMixのIP` | 接続先vMixのIP |
-| Iryx IP | 本機のIPv4 | 未取得時は `0.0.0.0` など |
+| This IP | 本機のIPv4 | 未取得時は `0.0.0.0`。DHCP取得中は下の行に黄字で `DHCP: waiting for a lease`、DHCP失敗（固定IPへフォールバック）時は赤字で `DHCP failed - static IP` が表示されます |
 | Link | `LAN` または `USB` | 現在の接続方法 |
 | Version | vMixから取得した文字列 | 未取得時は `Version: —` |
 | Menu | `Menu: open menu` | メニュー操作の案内 |
+| UP | 起動からの経過時間 | フッター右端に `UP 12m`、`UP 1h02m` のように分単位で表示されます |
 
 <a id="section-4-3"></a>
 
@@ -157,7 +158,7 @@ Settings は、本体内の保存領域（ネットワーク設定・接続先�
   - `[4] Restart`: 再起動
 - LAN
   - `1: vMix IP`: LAN 時のみ編集可（オクテットを変更して確定すると保存・再接続）
-  - `2: IP: DHCP/Static`: 切替と適用
+  - `2: IP: DHCP/Static`: 切替と適用。DHCP待機中は `2: IP: DHCP (waiting)`、DHCP失敗時は `2: IP: DHCP (failed)` と表示されます
   - `3: Static IP`: 固定IPの編集と適用（ゲートウェイは `.1` 固定）
 - USB
   - `1: vMix IP`: USB テザー時の PC 側アドレス表示（読み取り専用）
