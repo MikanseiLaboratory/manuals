@@ -305,7 +305,7 @@ ATEM モードには USB メニュー、vMix IP、Link Mode、Transition Setting
 | 項目 | 設定内容 | 備考 | 機能説明 |
 | :--- | :--- | :--- | :--- |
 | 対象Mix | Main Mix, Mix 2～16 | デフォルトは Main Mixを使用。 | Main以外の場合に一部の動作が変更 |
-| Cut動作 | `Cut`, `CutDirect` | Main Mix のみ。Mix 2～16 は `Cut` 固定 | `Cut`はPreviewとProgramを入れ替え。`CutDirect`ではProgramのみ変更 |
+| Cut動作 | `Cut`, `CutDirect` | Main Mix のみ。Mix 2～16 は `Cut` 固定 | `Cut`はPreviewとProgramを入れ替え。`CutDirect`ではProgramのみ変更。Main の `Cut Input` カスタムボタンにも適用。aux Mix の `Cut Input` は `Cut` 固定 |
 | Auto | トランジション種別・継続時間 | 通常とShiftで別々に設定可能 | |
 | Custom button function| カスタムボタンの動作内容 | `Stinger`で`Stinger1~8`, `Overlay`で`OverlayInput1~8`, `Transition buttons`で`Transition1~4`(Shift非対応)を起動。`Overlay`,`Transition buttons`はMix2~16指定時は使用不可能。`Preview Input`は`PreviewInput`、`Cut Input`は`Cut`をInput指定で起動。 | Transition1~4の際はvMixのUI上のトランジションボタンを起動 |
 
@@ -314,7 +314,7 @@ Mixによる制約や各Functionの詳細は、vMix公式の[Shortcut Function R
 #### Preview Input / Cut Input
 
 - `Preview Input`: Custom 1～4 は入力 1～4、Shift+Custom 1～4 は入力 5～8 を Preview に送ります。
-- `Cut Input`: Custom 1～4 は入力 1～4、Shift+Custom 1～4 は入力 5～8 を Cut で Program に送ります（vMix の `Cut` に `Input=` を指定。`CutDirect` ではありません）。
+- `Cut Input`: Custom 1～4 は入力 1～4、Shift+Custom 1～4 は入力 5～8 を Program に送ります。Main では `Cut mode` の設定に従い、`Cut` は `FUNCTION Cut Input=N`、`CutDirect` は `FUNCTION CutDirect Input=N` を送ります。Mix 2～16 では `Cut` 固定（`CutDirect` は Mix パラメータ非対応）で `&Mix=M` が付きます。
 - `Cut Input` では vMix が Cut 中に一時的な Preview 変化を送ることがありますが、本機はライブサマリーを約50msデバウンスして描画するため、その中間状態を表示せず最終状態だけを表示します。
 - vMix へは `FUNCTION PreviewInput Input=N` / `FUNCTION Cut Input=N` を送ります。Mix 2～16 では末尾に `&Mix=M`（Mix 2 は `Mix=1`）が付きます。
 - 全 Mix の Program / Preview は vMix の `ACTS` 購読と接続直後の取得でキャッシュされ、Mix を切り替えても問い合わせ直しは不要です。
