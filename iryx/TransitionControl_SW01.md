@@ -209,10 +209,12 @@ ATEM IP の初期値は `192.168.1.10` です。
 | 行 | 選択 | 遷移先 |
 | :--- | :--- | :--- |
 | [1] | Settings | Settings → System（システム設定の入口） |
-| [2] | Help (URL) | マニュアルURLとQR |
+| [2] | Developer | ファームウェア・ビルド情報（読み取り専用） |
 | [3] | License | オープンソースソフトウェアのライセンス抜粋 |
-| [4] | Reboot | 再起動の確認（`Auto` 1秒長押しで実行） |
-| [Cut] | Switch to ATEM | モード切替の確認画面（`Auto` 1秒長押しで実行） |
+| [4] | Switch to ATEM | モード切替の確認画面（`Auto` 1秒長押しで実行） |
+| [Cut] | Help (QR) | マニュアルURLとQRコード。`Back` でメインメニューに戻る |
+
+Developer 画面では `Back` 以外の操作はありません。Reboot はメインメニューから削除されています。
 
 Settings（System）の入口は次のとおりです。
 
@@ -220,6 +222,7 @@ Settings（System）の入口は次のとおりです。
 - `[2] USB`: USB 側の設定
 - `[3] Link Mode`: 接続方法（LAN / USB）の切替
 - `[4] Transition Settings`: vMix トランジション設定
+- `[Cut] Always-on: ON/OFF`: vMix モードのキー LED 常時点灯を切替
 
 <a id="section-4-4-2"></a>
 
@@ -255,7 +258,7 @@ LAN と USB を選択します。保存すると再起動します。
 | 2 | Cut: when | `Press`（押下時） / `Release`（リリース時） |
 | 3 | Auto: when | 同上 |
 | 4 | Custom 1-4: when | 同上 |
-| 5 | Custom button function | `Stinger` / `Overlay` / `Transition Buttons`（Main Mixのみ） |
+| 5 | Custom button function | Main: `Stinger` / `Overlay` / `Transition Buttons` / `Preview Input` / `Cut Input`。Mix 2～16: `Stinger` / `Preview Input` / `Cut Input` |
 | 6 | Auto type | Auto ボタン用のトランジション種別 |
 | 7 | Auto type (Shift) | Shift+Auto 用 |
 | 8 | Auto duration | Auto Transitionの時間（10ms単位） |
@@ -266,7 +269,7 @@ LAN と USB を選択します。保存すると再起動します。
 
 #### 4.4.6 Help / License
 
-Help はマニュアルURLとQRコードを表示します。  
+Help はメインメニューの `[Cut] Help (QR)` から開き、マニュアルURLとQRコードを表示します。`Back` でメインメニューに戻ります。  
 License は主要なOSS名とライセンス種別を抜粋して表示します。
 
 <a id="section-4-4-7"></a>
@@ -280,8 +283,8 @@ License は主要なOSS名とライセンス種別を抜粋して表示します
 | [1] | Settings | ATEM の設定メニュー |
 | [2] | Developer | ビルド情報 |
 | [3] | License | オープンソースソフトウェアのライセンス一覧 |
-| [4] | Reboot | 再起動の確認（`Auto` 1秒長押しで実行） |
-| [Cut] | Switch to vMix | モード切替の確認画面（`Auto` 1秒長押しで実行） |
+| [4] | Switch to vMix | モード切替の確認画面（`Auto` 1秒長押しで実行） |
+| [Cut] | Help (QR) | マニュアルURLとQRコード。`Back` でメインメニューに戻る |
 
 Settings
 
@@ -291,6 +294,7 @@ Settings
 | [2] | Target ME | 操作対象の M/E |
 | [3] | C Keys | Custom 1～4 の押下動作と Shift 併用時の動作（[4.6](#section-4-6)） |
 | [4] | Restart | 再起動の確認（`Auto` 1秒長押しで実行） |
+| [Cut] | Always-on: ON/OFF | ATEM モードのキー LED 常時点灯を切替 |
 
 ATEM モードには USB メニュー、vMix IP、Link Mode、Transition Settings はありません。
 
@@ -303,9 +307,16 @@ ATEM モードには USB メニュー、vMix IP、Link Mode、Transition Setting
 | 対象Mix | Main Mix, Mix 2～16 | デフォルトは Main Mixを使用。 | Main以外の場合に一部の動作が変更 |
 | Cut動作 | `Cut`, `CutDirect` | Main Mix のみ。Mix 2～16 は `Cut` 固定 | `Cut`はPreviewとProgramを入れ替え。`CutDirect`ではProgramのみ変更 |
 | Auto | トランジション種別・継続時間 | 通常とShiftで別々に設定可能 | |
-| Custom button function| カスタムボタンの動作内容 | `Stinger`で`Stinger1~8`, `Overlay`で`OverlayInput1~8`, `Transition buttons`で`Transition1~4`(Shift非対応)を起動。`Overlay`,`Transition buttons`はMix2~16指定時は使用不可能。| Transition1~4の際はvMixのUI上のトランジションボタンを起動 |
+| Custom button function| カスタムボタンの動作内容 | `Stinger`で`Stinger1~8`, `Overlay`で`OverlayInput1~8`, `Transition buttons`で`Transition1~4`(Shift非対応)を起動。`Overlay`,`Transition buttons`はMix2~16指定時は使用不可能。`Preview Input`は`PreviewInput`、`Cut Input`は`Cut`をInput指定で起動。 | Transition1~4の際はvMixのUI上のトランジションボタンを起動 |
 
 Mixによる制約や各Functionの詳細は、vMix公式の[Shortcut Function Reference](https://www.vmix.com/help29/ShortcutFunctionReference.html)を参照してください。
+
+#### Preview Input / Cut Input
+
+- `Preview Input`: Custom 1～4 は入力 1～4、Shift+Custom 1～4 は入力 5～8 を Preview に送ります。
+- `Cut Input`: Custom 1～4 は入力 1～4、Shift+Custom 1～4 は入力 5～8 を Cut で Program に送ります（vMix の `Cut` に `Input=` を指定。`CutDirect` ではありません）。
+- vMix へは `FUNCTION PreviewInput Input=N` / `FUNCTION Cut Input=N` を送ります。Mix 2～16 では末尾に `&Mix=M`（Mix 2 は `Mix=1`）が付きます。
+- 全 Mix の Program / Preview は vMix の `ACTS` 購読と接続直後の取得でキャッシュされ、Mix を切り替えても問い合わせ直しは不要です。
 
 <a id="section-4-6"></a>
 
@@ -338,11 +349,11 @@ vMix モードの `Cut mode`、`Cut: when`、`Auto duration`、`Custom button fu
 
 | 現在のモード | メインメニュー | 切替後 |
 | :--- | :--- | :--- |
-| vMix | `[Cut] Switch to ATEM` | ATEM モードで再起動 |
-| ATEM | `[Cut] Switch to vMix` | vMix モードで再起動 |
+| vMix | `[4] Switch to ATEM` | ATEM モードで再起動 |
+| ATEM | `[4] Switch to vMix` | vMix モードで再起動 |
 
 - 切り替えると本体が再起動し、現在のモードの接続は切れます。
-- vMix の設定と ATEM の設定（Target ME、C Keys）は保存されたまま残ります。接続先 IP は vMix / ATEM で共通です。
+- vMix の設定と ATEM の設定（Target ME、C Keys）は保存されたまま残ります。vMix と ATEM の接続先 IP もそれぞれ別に保存されます。
 
 <a id="section-4-8"></a>
 
@@ -350,13 +361,16 @@ vMix モードの `Cut mode`、`Cut: when`、`Auto duration`、`Custom button fu
 
 | モード | キー | 点灯 |
 | :--- | :--- | :--- |
-| vMix | すべて | 押している間だけ白く点灯 |
+| vMix | すべて | 押している間だけ白く点灯（Always-on ON では非押下も淡い白） |
+| vMix | Custom 1〜4（Preview Input / Cut Input 選択時） | 選択 Mix の PGM 入力 = 赤、PRV 入力 = 緑。Shift 押下中は入力 5〜8 のタリー |
 | ATEM | MENU / BACK / CUT / AUTO | 常時白く点灯 |
 | ATEM | SHIFT | 常時白く点灯し、押している間だけ明るい白 |
 | ATEM | Custom 1〜4 | 選択中の M/E で PGM の入力 = 赤、PRV の入力 = 緑。どちらでもなければ白 |
 
 - ATEM の PGM / PRV の色は `Settings → [2] Target ME` で選んだ M/E に追従します。
 - `Settings → [3] C Keys` で Shift 側を `PRV 5-8` / `PGM 5-8` に設定している場合、Shift を押している間だけ Custom 1〜4 は入力 5〜8 のタリーを表示します。
+- vMix の PGM / PRV タリーは、Custom button function が `Preview Input` または `Cut Input` のときだけ有効です。Stinger / Overlay / Transition Buttons では押下白＋Always-on の点灯のままです。
+- vMix の入力タリーは、全 Mix の `ACTS` キャッシュを毎フレーム参照します。設定変更・Shift 押下・Mix 変更は次のフレームから追従します。
 
 ---
 
@@ -391,7 +405,7 @@ vMix モードの `Cut mode`、`Cut: when`、`Auto duration`、`Custom button fu
   A2. USBモードの場合、「データ通信 & 給電用」ポートに接続し、ネットワークアダプターとして認識されているか確認してください。LANモードの場合は Status 画面の vMix IP を確認してください。
 
 - Q3. Mix 2~16で Cut や Custom の種別が変えられません。  
-  A3. Main Mix以外では一部の設定が変更できないようロックを実施しています。
+  A3. Mix 2～16 では Cut mode は `Cut` 固定です。Custom button function は `Stinger` / `Preview Input` / `Cut Input` が選択でき、`Overlay` / `Transition Buttons` は Main Mix のみです。
 
 - Q4. ATEM に接続ができません。  
   A4. `Settings → LAN → 1: ATEM IP` が ATEM 本体の IP と一致しているか、メイン画面の `Status` が `ready` になるかを確認してください。
