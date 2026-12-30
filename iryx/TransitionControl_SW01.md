@@ -1,7 +1,8 @@
 # Iryx Transition Control SW-01 取扱説明書
 
-> [!NOTE]
-> `[要差し替え: 実機写真ベースの製品画像]`
+<p align="center">
+  <img src="./assets/sw01/product-top.jpg" alt="Iryx Transition Control SW-01 本体" width="460">
+</p>
 
 **vMix / Blackmagic ATEM 対応 トランジションコントローラー**
 
@@ -268,7 +269,7 @@ Windows 11 PC と本機を USB-C ケーブル1本で繋ぐ、もっとも手軽�
 | **PRV / PGM** | プレビュー・プログラムの入力番号 | 画面上部の共通タイルに大きく表示され、切り替えに合わせて即時更新されます。 |
 | **Mix** | 操作対象の Mix | `Main` または `Mix 2`〜`Mix 16` を表示します。vMix 側に存在しない Mix を選んでいる場合は赤字で `no such mix` と表示されます。 |
 | **Status** | vMix との接続状態 | **緑**：`connected`（接続中）／**赤**：`disconnected`（切断） |
-| **IP** | 本機の IP アドレス | DHCP 取得中は黄字 `IP (DHCP...):`、失敗時は赤字 `IP (DHCP failed):` |
+| **Controller IP** | 本機の IP アドレス | DHCP 取得中は黄字 `IP (DHCP...):`、失敗時は赤字 `IP (DHCP failed):` |
 | **vMix IP** | 接続先 vMix の IP アドレス | 設定している接続先を表示します。 |
 | **UP** | 起動からの経過時間 | フッター右端に `UP 12m`、`UP 1h02m` のように表示されます。 |
 
@@ -277,7 +278,7 @@ Windows 11 PC と本機を USB-C ケーブル1本で繋ぐ、もっとも手軽�
 | 表示項目 | 表示内容 | 見かた・補足 |
 | :--- | :--- | :--- |
 | **Status** | ATEM との接続状態 | **緑**：`ready`／**黄**：`connecting`／**赤**：`disconnected`（起動直後は `starting`） |
-| **IP** | 本機の IP アドレス | DHCP 取得中は黄字 `IP (DHCP...):`、失敗時は赤字 `IP (DHCP failed):` |
+| **Controller IP** | 本機の IP アドレス | DHCP 取得中は黄字 `IP (DHCP...):`、失敗時は赤字 `IP (DHCP failed):` |
 | **ATEM IP** | 接続先 ATEM の IP アドレス | 設定している接続先を表示します。 |
 | **M/E** | 操作対象の M/E | `M/E: 1` のように表示します。接続中の ATEM に存在しない M/E を選んでいる場合は赤字で `M/E: 2 (Unavailable)` と表示され、誤操作防止のため操作は無効になります。 |
 | **Next** | 次のトランジション設定 | `Next: Mix 25f` のように、ATEM 側で設定中の種別とフレーム数を表示します。 |
