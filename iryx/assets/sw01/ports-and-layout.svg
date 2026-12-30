@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="Iryx Transition Control SW-01 各部名称・端子配置（実機準拠）">
+  <defs>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="4" y="4" width="952" height="532" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="4" y="4" width="952" height="50" rx="16" fill="#0F172A"/>
+  <rect x="4" y="38" width="952" height="16" fill="#0F172A"/>
+  <text x="28" y="35" class="font" font-size="16" font-weight="700" fill="#F8FAFC">Iryx Transition Control SW-01　各部の名称と端子配置</text>
+  <text x="932" y="34" text-anchor="end" class="font" font-size="12" fill="#94A3B8">上面・LAN 側側面・左側面の配置図</text>
+
+  <!-- ==================== LEFT PANEL: Top Face (Exact Real Layout) ==================== -->
+  <rect x="24" y="70" width="436" height="446" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="44" y="98" class="font" font-size="14" font-weight="700" fill="#0F172A">上面（ディスプレイ・操作キー）</text>
+
+  <!-- Real Matte-Black Square/Portrait Chassis -->
+  <g filter="url(#shadow)">
+    <rect x="52" y="114" width="236" height="278" rx="10" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+  </g>
+  <!-- 4 Corner Screws -->
+  <circle cx="64" cy="126" r="4" fill="#64748B" stroke="#94A3B8" stroke-width="1"/>
+  <circle cx="276" cy="126" r="4" fill="#64748B" stroke="#94A3B8" stroke-width="1"/>
+  <circle cx="64" cy="380" r="4" fill="#64748B" stroke="#94A3B8" stroke-width="1"/>
+  <circle cx="276" cy="380" r="4" fill="#64748B" stroke="#94A3B8" stroke-width="1"/>
+
+  <!-- Top-Left: 240x240 Square Display -->
+  <rect x="70" y="142" width="90" height="84" rx="4" fill="#0F172A" stroke="#475569" stroke-width="1.5"/>
+  <rect x="76" y="146" width="78" height="76" fill="#000000"/>
+  <!-- Mini Accurate ATEM/vMix Screen -->
+  <rect x="76" y="146" width="78" height="9" fill="#0C1224"/>
+  <text x="79" y="153" class="mono" font-size="5.5" font-weight="700" fill="#FFFFFF">Status</text>
+  <text x="151" y="153" text-anchor="end" class="mono" font-size="4.8" fill="#C8C8C8">ATEM</text>
+  <text x="79" y="162" class="mono" font-size="5" fill="#00FF00">Status: ready</text>
+  <text x="79" y="169" class="mono" font-size="4.5" fill="#CBD5E1">M/E: 1</text>
+  <rect x="79" y="176" width="35" height="34" fill="#0A101C" stroke="#00FF00" stroke-width="1"/>
+  <rect x="79" y="176" width="35" height="8" fill="#00FF00"/>
+  <text x="81" y="182" class="mono" font-size="5" font-weight="700" fill="#000000">PRV</text>
+  <text x="96.5" y="198" text-anchor="middle" class="mono" font-size="6" font-weight="700" fill="#00FF00">Cam 1</text>
+  <rect x="116" y="176" width="35" height="34" fill="#0A101C" stroke="#FF0000" stroke-width="1"/>
+  <rect x="116" y="176" width="35" height="8" fill="#FF0000"/>
+  <text x="118" y="182" class="mono" font-size="5" font-weight="700" fill="#000000">PGM</text>
+  <text x="133.5" y="198" text-anchor="middle" class="mono" font-size="6" font-weight="700" fill="#FF0000">Cam 2</text>
+  <rect x="76" y="214" width="78" height="8" fill="#00FFFF"/>
+
+  <!-- Top-Right: Stacked MENU & BACK keys -->
+  <rect x="180" y="140" width="42" height="38" rx="5" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="201" y="163" text-anchor="middle" class="font" font-size="9.5" font-weight="700" fill="#0F172A">MENU</text>
+
+  <rect x="180" y="184" width="42" height="38" rx="5" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="201" y="207" text-anchor="middle" class="font" font-size="9.5" font-weight="700" fill="#0F172A">BACK</text>
+
+  <!-- Middle Row: 4 Custom Keys (1/+5, 2/+6, 3/+7, 4/+8) -->
+  <!-- Key 1 (+5) Green -->
+  <rect x="102" y="240" width="38" height="38" rx="5" fill="#22C55E" stroke="#86EFAC" stroke-width="1.5"/>
+  <text x="121" y="260" text-anchor="middle" class="font" font-size="13" font-weight="700" fill="#052E16">1</text>
+  <text x="121" y="272" text-anchor="middle" class="mono" font-size="7.5" font-weight="700" fill="#052E16">+5</text>
+
+  <!-- Key 2 (+6) Red -->
+  <rect x="145" y="240" width="38" height="38" rx="5" fill="#EF4444" stroke="#FCA5A5" stroke-width="1.5"/>
+  <text x="164" y="260" text-anchor="middle" class="font" font-size="13" font-weight="700" fill="#450A0A">2</text>
+  <text x="164" y="272" text-anchor="middle" class="mono" font-size="7.5" font-weight="700" fill="#450A0A">+6</text>
+
+  <!-- Key 3 (+7) White -->
+  <rect x="188" y="240" width="38" height="38" rx="5" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="207" y="260" text-anchor="middle" class="font" font-size="13" font-weight="700" fill="#0F172A">3</text>
+  <text x="207" y="272" text-anchor="middle" class="mono" font-size="7.5" font-weight="700" fill="#334155">+7</text>
+
+  <!-- Key 4 (+8) White -->
+  <rect x="231" y="240" width="38" height="38" rx="5" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="250" y="260" text-anchor="middle" class="font" font-size="13" font-weight="700" fill="#0F172A">4</text>
+  <text x="250" y="272" text-anchor="middle" class="mono" font-size="7.5" font-weight="700" fill="#334155">+8</text>
+
+  <!-- Bottom Row: SHIFT, CUT, AUTO (OK) -->
+  <rect x="123" y="286" width="38" height="38" rx="5" fill="#94A3B8" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="142" y="309" text-anchor="middle" class="font" font-size="8.5" font-weight="700" fill="#0F172A">SHIFT</text>
+
+  <rect x="166" y="286" width="38" height="38" rx="5" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="185" y="309" text-anchor="middle" class="font" font-size="9.5" font-weight="700" fill="#0F172A">CUT</text>
+
+  <rect x="209" y="286" width="38" height="38" rx="5" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="228" y="304" text-anchor="middle" class="font" font-size="9" font-weight="700" fill="#0F172A">AUTO</text>
+  <text x="228" y="316" text-anchor="middle" class="mono" font-size="7.5" font-weight="700" fill="#334155">OK</text>
+
+  <!-- Top Face Callouts -->
+  <line x1="222" y1="181" x2="306" y2="181" stroke="#2563EB" stroke-width="1.5"/>
+  <circle cx="306" cy="181" r="11" fill="#2563EB"/>
+  <text x="306" y="185" text-anchor="middle" class="font" font-size="11" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="323" y="178" class="font" font-size="11.5" font-weight="700" fill="#0F172A">MENU / BACK</text>
+  <text x="323" y="193" class="font" font-size="10" fill="#475569">メニュー開閉・戻る</text>
+
+  <line x1="115" y1="142" x2="115" y2="132" stroke="#2563EB" stroke-width="1.5"/>
+  <line x1="115" y1="132" x2="306" y2="132" stroke="#2563EB" stroke-width="1.5"/>
+  <circle cx="306" cy="132" r="11" fill="#2563EB"/>
+  <text x="306" y="136" text-anchor="middle" class="font" font-size="11" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="323" y="129" class="font" font-size="11.5" font-weight="700" fill="#0F172A">ディスプレイ</text>
+  <text x="323" y="144" class="font" font-size="10" fill="#475569">240×240 カラー表示</text>
+
+  <line x1="269" y1="259" x2="306" y2="259" stroke="#2563EB" stroke-width="1.5"/>
+  <circle cx="306" cy="259" r="11" fill="#2563EB"/>
+  <text x="306" y="263" text-anchor="middle" class="font" font-size="11" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="323" y="256" class="font" font-size="11.5" font-weight="700" fill="#0F172A">Custom 1〜4</text>
+  <text x="323" y="271" class="font" font-size="10" fill="#475569">Shift併用で 5〜8</text>
+
+  <line x1="247" y1="305" x2="306" y2="305" stroke="#2563EB" stroke-width="1.5"/>
+  <circle cx="306" cy="305" r="11" fill="#2563EB"/>
+  <text x="306" y="309" text-anchor="middle" class="font" font-size="11" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="323" y="302" class="font" font-size="11.5" font-weight="700" fill="#0F172A">SHIFT / CUT / AUTO</text>
+  <text x="323" y="317" class="font" font-size="10" fill="#475569">切替・AUTO は決定</text>
+
+  <!-- Note box on left -->
+  <rect x="44" y="410" width="396" height="88" rx="8" fill="#F1F5F9"/>
+  <text x="58" y="432" class="font" font-size="11.5" font-weight="700" fill="#1E293B">キー刻印の見かた</text>
+  <text x="58" y="452" class="font" font-size="10.5" fill="#475569">・Custom 1〜4 の下部（+5〜+8）は SHIFT 同時押し時の番号です。</text>
+  <text x="58" y="470" class="font" font-size="10.5" fill="#475569">・AUTO キー下部の「OK」は、メニュー画面での決定操作を示します。</text>
+  <text x="58" y="488" class="font" font-size="10.5" fill="#475569">・確認画面では AUTO を 1 秒長押しして実行します。</text>
+
+  <!-- ==================== RIGHT PANEL: Side Views (Exact Real Photos) ==================== -->
+  <rect x="476" y="70" width="460" height="446" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="496" y="98" class="font" font-size="14" font-weight="700" fill="#0F172A">側面端子（LAN 側側面・左側面）</text>
+
+  <!-- === Face A: LAN Side (Left to Right: LAN / 給電USB / データUSB / 保守用) === -->
+  <text x="496" y="126" class="font" font-size="12" font-weight="700" fill="#334155">LAN ポート側の側面（左から順）</text>
+
+  <!-- Chassis Strip A -->
+  <rect x="496" y="136" width="420" height="62" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1.8"/>
+  <!-- Seam lines matching real photo -->
+  <line x1="546" y1="136" x2="546" y2="198" stroke="#334155" stroke-width="1"/>
+  <line x1="814" y1="136" x2="814" y2="198" stroke="#334155" stroke-width="1"/>
+
+  <!-- 1: LAN RJ45 -->
+  <rect x="558" y="148" width="48" height="38" rx="3" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.8"/>
+  <rect x="572" y="148" width="20" height="8" fill="#64748B"/>
+  <rect x="562" y="151" width="6" height="4" fill="#22C55E"/>
+  <rect x="596" y="151" width="6" height="4" fill="#FACC15"/>
+
+  <!-- 2: Power USB-C -->
+  <rect x="634" y="156" width="32" height="12" rx="6" fill="#0F172A" stroke="#94A3B8" stroke-width="1.6"/>
+  <rect x="640" y="161" width="20" height="2" fill="#94A3B8"/>
+
+  <!-- 3: Data USB-C (highlighted) -->
+  <rect x="694" y="156" width="32" height="12" rx="6" fill="#0F172A" stroke="#60A5FA" stroke-width="2"/>
+  <rect x="700" y="161" width="20" height="2" fill="#60A5FA"/>
+
+  <!-- 4: Maintenance (small gold connector) -->
+  <rect x="756" y="155" width="18" height="13" rx="2" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+
+  <!-- Callout lines fanned wide from Strip A -->
+  <polyline points="582,198 582,210 544,210 544,220" fill="none" stroke="#0D9488" stroke-width="1.5"/>
+  <circle cx="544" cy="228" r="10" fill="#0D9488"/>
+  <text x="544" y="232" text-anchor="middle" class="font" font-size="10.5" font-weight="700" fill="#FFFFFF">5</text>
+  <text x="544" y="252" text-anchor="middle" class="font" font-size="10.5" font-weight="700" fill="#0F172A">LAN</text>
+  <text x="544" y="266" text-anchor="middle" class="font" font-size="9.5" fill="#475569">100Mbps / PoE</text>
+
+  <polyline points="650,198 650,210 644,210 644,220" fill="none" stroke="#0D9488" stroke-width="1.5"/>
+  <circle cx="644" cy="228" r="10" fill="#0D9488"/>
+  <text x="644" y="232" text-anchor="middle" class="font" font-size="10.5" font-weight="700" fill="#FFFFFF">6</text>
+  <text x="644" y="252" text-anchor="middle" class="font" font-size="10.5" font-weight="700" fill="#0F172A">給電 USB</text>
+  <text x="644" y="266" text-anchor="middle" class="font" font-size="9.5" fill="#475569">電源供給専用</text>
+
+  <polyline points="710,198 710,210 746,210 746,220" fill="none" stroke="#2563EB" stroke-width="1.5"/>
+  <circle cx="746" cy="228" r="10" fill="#2563EB"/>
+  <text x="746" y="232" text-anchor="middle" class="font" font-size="10.5" font-weight="700" fill="#FFFFFF">7</text>
+  <text x="746" y="252" text-anchor="middle" class="font" font-size="10.5" font-weight="700" fill="#1D4ED8">データ USB</text>
+  <text x="746" y="266" text-anchor="middle" class="font" font-size="9.5" fill="#1D4ED8">PC 接続 &amp; 給電</text>
+
+  <polyline points="765,198 765,208 852,208 852,220" fill="none" stroke="#64748B" stroke-width="1.5"/>
+  <circle cx="852" cy="228" r="10" fill="#64748B"/>
+  <text x="852" y="232" text-anchor="middle" class="font" font-size="10.5" font-weight="700" fill="#FFFFFF">8</text>
+  <text x="852" y="252" text-anchor="middle" class="font" font-size="10.5" font-weight="700" fill="#475569">保守用</text>
+  <text x="852" y="266" text-anchor="middle" class="font" font-size="9.5" fill="#64748B">通常未使用</text>
+
+  <!-- Divider -->
+  <line x1="496" y1="286" x2="916" y2="286" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <!-- === Face B: Left Side (Left to Right: USBハブアウト / 保守用) === -->
+  <text x="496" y="312" class="font" font-size="12" font-weight="700" fill="#334155">左側面（左から順）</text>
+
+  <!-- Chassis Strip B -->
+  <rect x="496" y="322" width="420" height="58" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1.8"/>
+  <line x1="664" y1="322" x2="664" y2="380" stroke="#334155" stroke-width="1"/>
+  <line x1="768" y1="322" x2="768" y2="380" stroke="#334155" stroke-width="1"/>
+
+  <!-- USB Hub Out (USB-C) -->
+  <rect x="676" y="338" width="32" height="12" rx="6" fill="#0F172A" stroke="#60A5FA" stroke-width="2"/>
+  <rect x="682" y="343" width="20" height="2" fill="#60A5FA"/>
+
+  <!-- White 4-pin Maintenance Connector -->
+  <rect x="718" y="336" width="38" height="16" rx="2" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+  <rect x="723" y="340" width="4" height="8" fill="#CBD5E1"/>
+  <rect x="731" y="340" width="4" height="8" fill="#CBD5E1"/>
+  <rect x="739" y="340" width="4" height="8" fill="#CBD5E1"/>
+  <rect x="747" y="340" width="4" height="8" fill="#CBD5E1"/>
+
+  <!-- Callout lines down from Strip B -->
+  <line x1="692" y1="380" x2="692" y2="402" stroke="#2563EB" stroke-width="1.5"/>
+  <circle cx="692" cy="410" r="10" fill="#2563EB"/>
+  <text x="692" y="414" text-anchor="middle" class="font" font-size="10.5" font-weight="700" fill="#FFFFFF">9</text>
+  <text x="650" y="434" text-anchor="middle" class="font" font-size="10.5" font-weight="700" fill="#1D4ED8">USB ハブアウト（USB-C）</text>
+  <text x="650" y="448" text-anchor="middle" class="font" font-size="9.5" fill="#475569">⑦で PC 接続時に周辺機器用ハブとして動作</text>
+
+  <line x1="737" y1="380" x2="737" y2="402" stroke="#64748B" stroke-width="1.5"/>
+  <line x1="737" y1="402" x2="825" y2="402" stroke="#64748B" stroke-width="1.5"/>
+  <circle cx="825" cy="410" r="10" fill="#64748B"/>
+  <text x="825" y="414" text-anchor="middle" class="font" font-size="10.5" font-weight="700" fill="#FFFFFF">10</text>
+  <text x="825" y="434" text-anchor="middle" class="font" font-size="10.5" font-weight="700" fill="#475569">保守用</text>
+  <text x="825" y="448" text-anchor="middle" class="font" font-size="9.5" fill="#64748B">通常未使用</text>
+
+  <!-- Bottom Highlight Box on Right -->
+  <rect x="496" y="464" width="420" height="34" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="510" y="485" class="font" font-size="10.5" fill="#1E3A8A"><tspan font-weight="700">ポイント：</tspan>PC との USB 接続には必ず ⑦「データ USB」をご使用ください。</text>
+</svg>
