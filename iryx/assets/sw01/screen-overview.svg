@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="468" viewBox="0 0 960 468" role="img" aria-label="メイン画面の見かた（vMix モード / ATEM モード）">
+  <defs>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="4" y="4" width="952" height="460" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="4" y="4" width="952" height="52" rx="16" fill="#0F172A"/>
+  <rect x="4" y="40" width="952" height="16" fill="#0F172A"/>
+  <text x="28" y="36" class="font" font-size="16" font-weight="700" fill="#F8FAFC">メイン画面の見かた（vMix モード / ATEM モード）</text>
+  <text x="932" y="35" text-anchor="end" class="font" font-size="12" fill="#94A3B8">電源投入後に表示されるステータス画面</text>
+
+  <!-- LEFT CARD: vMix Mode -->
+  <rect x="24" y="72" width="446" height="374" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="44" y="88" width="92" height="24" rx="12" fill="#2563EB"/>
+  <text x="90" y="104" text-anchor="middle" class="font" font-size="12" font-weight="700" fill="#FFFFFF">vMix モード</text>
+  <text x="148" y="104" class="font" font-size="12" fill="#475569">有線 LAN / USB 接続に対応</text>
+
+  <!-- vMix Screen Frame -->
+  <rect x="44" y="122" width="406" height="180" rx="10" fill="#0B1120" stroke="#334155" stroke-width="2"/>
+  <!-- Top row: PRV / PGM -->
+  <rect x="60" y="136" width="178" height="62" rx="6" fill="#052E16" stroke="#22C55E" stroke-width="1.5"/>
+  <text x="72" y="154" class="mono" font-size="11" font-weight="700" fill="#86EFAC">PRV</text>
+  <text x="149" y="186" text-anchor="middle" class="mono" font-size="28" font-weight="700" fill="#DCFCE7">1</text>
+
+  <rect x="256" y="136" width="178" height="62" rx="6" fill="#450A0A" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="268" y="154" class="mono" font-size="11" font-weight="700" fill="#FCA5A5">PGM</text>
+  <text x="345" y="186" text-anchor="middle" class="mono" font-size="28" font-weight="700" fill="#FEE2E2">2</text>
+
+  <!-- vMix Status Lines -->
+  <text x="64" y="218" class="mono" font-size="12" fill="#94A3B8">Mix:</text>
+  <text x="128" y="218" class="mono" font-size="12" font-weight="700" fill="#F8FAFC">Main</text>
+  <text x="256" y="218" class="mono" font-size="12" fill="#94A3B8">Status:</text>
+  <text x="314" y="218" class="mono" font-size="12" font-weight="700" fill="#22C55E">connected</text>
+
+  <text x="64" y="240" class="mono" font-size="12" fill="#94A3B8">IP:</text>
+  <text x="128" y="240" class="mono" font-size="12" fill="#E2E8F0">192.168.1.50</text>
+  <text x="64" y="260" class="mono" font-size="12" fill="#94A3B8">vMix IP:</text>
+  <text x="128" y="260" class="mono" font-size="12" fill="#E2E8F0">192.168.1.10</text>
+
+  <!-- Footer inside screen -->
+  <line x1="60" y1="274" x2="434" y2="274" stroke="#1E293B" stroke-width="1"/>
+  <text x="64" y="291" class="mono" font-size="11" fill="#64748B">MENU: settings</text>
+  <text x="430" y="291" text-anchor="end" class="mono" font-size="11" fill="#94A3B8">UP 1h02m</text>
+
+  <!-- vMix Legend -->
+  <text x="48" y="326" class="font" font-size="11.5" font-weight="700" fill="#0F172A">主な表示ポイント</text>
+  <circle cx="54" cy="346" r="4" fill="#22C55E"/>
+  <text x="66" y="350" class="font" font-size="11" fill="#334155"><tspan font-weight="700">Status</tspan>：緑 = 接続中（connected）／赤 = 未接続（disconnected）</text>
+  <circle cx="54" cy="368" r="4" fill="#D97706"/>
+  <text x="66" y="372" class="font" font-size="11" fill="#334155"><tspan font-weight="700">IP</tspan>：DHCP 取得中は黄字、取得失敗時は赤字（192.168.1.100）</text>
+  <circle cx="54" cy="390" r="4" fill="#2563EB"/>
+  <text x="66" y="394" class="font" font-size="11" fill="#334155"><tspan font-weight="700">PRV / PGM</tspan>：選択中 Mix（Main / Mix 2〜16）の入力番号を即時更新</text>
+  <circle cx="54" cy="412" r="4" fill="#64748B"/>
+  <text x="66" y="416" class="font" font-size="11" fill="#334155"><tspan font-weight="700">UP</tspan>：起動からの経過時間（例：UP 12m、UP 1h02m）</text>
+
+  <!-- RIGHT CARD: ATEM Mode -->
+  <rect x="490" y="72" width="446" height="374" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="510" y="88" width="96" height="24" rx="12" fill="#0D9488"/>
+  <text x="558" y="104" text-anchor="middle" class="font" font-size="12" font-weight="700" fill="#FFFFFF">ATEM モード</text>
+  <text x="618" y="104" class="font" font-size="12" fill="#475569">有線 LAN 接続専用（初期モード）</text>
+
+  <!-- ATEM Screen Frame -->
+  <rect x="510" y="122" width="406" height="180" rx="10" fill="#0B1120" stroke="#334155" stroke-width="2"/>
+  <!-- Status Header Row -->
+  <text x="528" y="144" class="mono" font-size="12" fill="#94A3B8">Status:</text>
+  <text x="584" y="144" class="mono" font-size="12" font-weight="700" fill="#22C55E">ready</text>
+  <text x="724" y="144" class="mono" font-size="12" fill="#38BDF8">Next: Mix 25f</text>
+
+  <text x="528" y="164" class="mono" font-size="11.5" fill="#94A3B8">IP: 192.168.1.50</text>
+  <text x="724" y="164" class="mono" font-size="11.5" fill="#94A3B8">ATEM: 192.168.1.10</text>
+  <text x="528" y="184" class="mono" font-size="11.5" font-weight="700" fill="#F8FAFC">M/E: 1</text>
+  <text x="604" y="184" class="mono" font-size="10.5" fill="#94A3B8">（存在しないM/E時は赤字で Unavailable）</text>
+
+  <!-- PRV / PGM Source Names -->
+  <rect x="526" y="196" width="180" height="68" rx="6" fill="#052E16" stroke="#22C55E" stroke-width="1.5"/>
+  <text x="538" y="212" class="mono" font-size="10.5" font-weight="700" fill="#86EFAC">PRV</text>
+  <text x="616" y="236" text-anchor="middle" class="font" font-size="16" font-weight="700" fill="#DCFCE7">Camera 1</text>
+  <text x="616" y="255" text-anchor="middle" class="mono" font-size="10.5" fill="#86EFAC">SRC 1</text>
+
+  <rect x="722" y="196" width="180" height="68" rx="6" fill="#450A0A" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="734" y="212" class="mono" font-size="10.5" font-weight="700" fill="#FCA5A5">PGM</text>
+  <text x="812" y="236" text-anchor="middle" class="font" font-size="16" font-weight="700" fill="#FEE2E2">Camera 2</text>
+  <text x="812" y="255" text-anchor="middle" class="mono" font-size="10.5" fill="#FCA5A5">SRC 2</text>
+
+  <!-- Footer inside screen -->
+  <line x1="526" y1="274" x2="900" y2="274" stroke="#1E293B" stroke-width="1"/>
+  <text x="530" y="291" class="mono" font-size="11" fill="#64748B">MENU: settings</text>
+  <text x="896" y="291" text-anchor="end" class="mono" font-size="11" fill="#94A3B8">UP 1h02m</text>
+
+  <!-- ATEM Legend -->
+  <text x="514" y="326" class="font" font-size="11.5" font-weight="700" fill="#0F172A">主な表示ポイント</text>
+  <circle cx="520" cy="346" r="4" fill="#22C55E"/>
+  <text x="532" y="350" class="font" font-size="11" fill="#334155"><tspan font-weight="700">Status</tspan>：緑 = ready／黄 = connecting／赤 = disconnected</text>
+  <circle cx="520" cy="368" r="4" fill="#0284C7"/>
+  <text x="532" y="372" class="font" font-size="11" fill="#334155"><tspan font-weight="700">Next</tspan>：次に実行されるトランジション種別とフレーム数（ATEM設定）</text>
+  <circle cx="520" cy="390" r="4" fill="#EF4444"/>
+  <text x="532" y="394" class="font" font-size="11" fill="#334155"><tspan font-weight="700">M/E</tspan>：操作対象の M/E 番号（非対応の M/E 指定時は赤字警告）</text>
+  <circle cx="520" cy="412" r="4" fill="#16A34A"/>
+  <text x="532" y="416" class="font" font-size="11" fill="#334155"><tspan font-weight="700">PRV / PGM</tspan>：ATEM の入力名と元番号（SRC）を表示</text>
+</svg>

@@ -1,45 +1,91 @@
-# vMix / ATEMコントローラー Iryx Transition Control SW-01 取扱説明書
+# Iryx Transition Control SW-01 取扱説明書
+
+![ライブ配信卓での運用イメージ](./assets/sw01/hero-banner.jpg)
+
+<sub>※ライブ配信現場での運用イメージです。実機の外観やキー配列とは異なります。</sub>
+
+**vMix / Blackmagic ATEM 対応 トランジションコントローラー**
+
+本機は、ライブ配信や映像制作の現場で **vMix** または **Blackmagic ATEM** のスイッチング操作を行う専用コントローラーです。1台で両モードを切り替えて使え、専用ドライバーのインストールなしですぐに運用を始められます。
+
+- **1台2役（vMix / ATEM 両対応）**: 画面メニューからモードを切り替えるだけで、vMix と ATEM のどちらにも対応します。
+- **USB 接続・有線 LAN・PoE 給電**: PC への USB 直結はもちろん、PoE 対応スイッチに繋げば LAN ケーブル1本で通信と給電をまかなえます。
+- **ひと目で分かるタリー表示**: 内蔵ディスプレイとキー LED で、放送中（PGM）・待機中（PRV）・接続状態を直感的に確認できます。
+
+**クイックリンク**: [はじめての接続](#section-4) ｜ [画面と LED の見かた](#section-5) ｜ [困ったときは](#section-8) ｜ [サポート窓口](#section-11)
+
+---
 
 ## 目次
 
-- [1. はじめに](#section-1)
+- [1. はじめに・同梱物](#section-1)
 - [2. 安全上のご注意](#section-2)
-- [3. 動作環境](#section-3)
-  - [3.1 本体の端子と電源](#section-3-1)
-  - [3.2 動作モード（vMix / ATEM）](#section-3-2)
-- [4. 使用方法](#section-4)
-  - [4.1 接続方法](#section-4-1)
-  - [4.2 メイン画面の表示内容](#section-4-2)
-  - [4.3 メニュー内のボタン対応（共通）](#section-4-3)
-  - [4.4 メニュー階層](#section-4-4)
-    - [4.4.1 メインメニュー](#section-4-4-1)
-    - [4.4.2 LAN 配下（vMix モード）](#section-4-4-2)
-    - [4.4.3 USB 配下](#section-4-4-3)
-    - [4.4.4 Link Mode](#section-4-4-4)
-    - [4.4.5 Transition Settings](#section-4-4-5)
-    - [4.4.6 Help / License](#section-4-4-6)
-    - [4.4.7 ATEM モードのメニュー](#section-4-4-7)
-  - [4.5 設定項目と vMix 側の対応](#section-4-5)
-  - [4.6 ATEM モードの操作対応](#section-4-6)
-  - [4.7 モードの切り替え（vMix / ATEM）](#section-4-7)
-  - [4.8 キー LED](#section-4-8)
-- [5. 免責事項](#section-5)
-- [6. ライセンス表示について](#section-6)
-- [7. よくある質問](#section-7)
-- [8. お問い合わせ・フィードバック](#section-8)
+- [3. 各部の名称と端子](#section-3)
+  - [3.1 端子一覧と給電方法](#section-3-1)
+  - [3.2 LAN ポートの通信速度について（100BASE-TX）](#section-3-2)
+- [4. クイックスタート（はじめての接続）](#section-4)
+  - [4.1 vMix × USB 接続（PC 直結）](#section-4-1)
+  - [4.2 vMix × 有線 LAN 接続](#section-4-2)
+  - [4.3 Blackmagic ATEM × 有線 LAN 接続](#section-4-3)
+- [5. 画面の見かたと基本操作](#section-5)
+  - [5.1 メイン画面の表示内容](#section-5-1)
+  - [5.2 基本キーとメニュー操作](#section-5-2)
+  - [5.3 キー LED の点灯状態](#section-5-3)
+- [6. モード別の操作と設定](#section-6)
+  - [6.1 vMix モード](#section-6-1)
+  - [6.2 Blackmagic ATEM モード](#section-6-2)
+  - [6.3 モードの切り替え（vMix ⇔ ATEM）](#section-6-3)
+- [7. メニュー一覧・遷移マップ](#section-7)
+  - [7.1 vMix モードのメニュー](#section-7-1)
+  - [7.2 ATEM モードのメニュー](#section-7-2)
+- [8. トラブルシューティング・よくある質問](#section-8)
+- [9. 主な仕様](#section-9)
+- [10. 保証・アフターサービス・免責事項](#section-10)
+- [11. カスタマーサポート・お問い合わせ](#section-11)
+
+---
 
 <a id="section-1"></a>
 
-## 1. はじめに
+## 1. はじめに・同梱物
 
-本製品は、vMix または Blackmagic ATEM のトランジション制御に特化したコントローラーです。  
-1 台で **vMix モード**と **ATEM モード**のどちらか一方として動作し、起動時に保存されたモードが使われます。
+お買い上げいただきありがとうございます。安全に正しくお使いいただくため、ご使用前に本書をお読みください。
 
-- **vMix モード**: vMix をネットワーク経由で制御します。
-- **ATEM モード**: Blackmagic ATEM をネットワーク経由で制御します。Cut / Auto / Preview / Program を操作できます。
+### 本機でできること
 
-開発者と合意があった企業・個人に限定して頒布しています。  
-**本製品の転売・譲渡を固く禁止します。**
+本機には **vMix モード** と **ATEM モード** の2つの動作モードがあります。電源を入れると、最後に設定したモードで起動します（出荷時は **ATEM モード** です）。
+
+| モード | 操作できる機器・ソフト | 接続方法 | 主な操作 |
+| :--- | :--- | :--- | :--- |
+| **vMix モード** | vMix（v29 以降推奨） | 有線 LAN または USB | Cut / Auto、入力の Preview・CutDirect、Stinger、Overlay、Transition Buttons |
+| **ATEM モード** | Blackmagic ATEM スイッチャー | 有線 LAN のみ（USB は給電専用） | 指定 M/E の Cut / Auto、入力 1〜8 の Preview / Program 切り替え |
+
+> [!NOTE]
+> vMix と ATEM を同時に操作することはできません。モードを切り替えると本体が再起動します。各モードの設定と接続先 IP は別々に保存されるため、切り替えのたびに設定し直す必要はありません。
+
+### 同梱物の確認
+
+開封時に、以下のものがそろっているかご確認ください。万一不足や破損がある場合は、[カスタマーサポート](#section-11)までご連絡ください。
+
+| 品名 | 数量 | 備考 |
+| :--- | :---: | :--- |
+| Iryx Transition Control SW-01 本体 | 1 | — |
+| USB-C ケーブル（スクリューロック対応） | 1 | 抜け防止のため本ケーブルの使用を推奨します |
+| クイックスタートカード | 1 | `[要確認: 実際の同梱物構成に合わせて調整]` |
+
+### 本書で使っている記号
+
+> [!WARNING]
+> **警告**: 誤った取り扱いをすると、火災・感電・けがなどの原因になるおそれがある内容です。
+
+> [!CAUTION]
+> **注意**: 本機や接続機器の故障・破損、データ消失の原因になるおそれがある内容です。
+
+> [!IMPORTANT]
+> **重要**: 正しく動作させるために必ず守っていただきたい仕様や手順です。
+
+> [!TIP]
+> **ヒント**: 現場での運用に役立つ設定や使い方のポイントです。
 
 ---
 
@@ -47,407 +93,547 @@
 
 ## 2. 安全上のご注意
 
-本製品は小規模に製造しているため、保護機能は一般的な市販製品と同等ではありません。
+本機は小規模生産の業務用周辺機器です。一般的な家電製品と同等の保護回路を備えていない場合があります。以下の事項を必ずお守りください。
 
-* 電源: USB-CポートまたはPoE（LANポート経由）で給電します。USB-C端子はスクリューロック式のため、USB給電には付属のUSB-Cケーブルを使用してください。
-* 環境: ライブ配信現場など機材が密集する場所では、排熱を妨げないように設置してください。
-* 異常時: 本体が異常に熱くなる、焦げた臭いがする等の場合は直ちにUSBケーブルおよびLANケーブルを抜いてください。
+> [!WARNING]
+> - **異常を感じたらすぐにケーブルを抜く**: 本体から煙が出る、焦げた臭いがする、異常に熱いなどの場合は、直ちに USB ケーブルと LAN ケーブルをすべて抜いてください。そのまま使用を続けると火災や故障の原因になります。
+> - **水気・湿気を避ける**: 屋外の雨天現場や飲み物の近くなど、水がかかるおそれのある場所では使用しないでください。内部に液体が入った場合は、ケーブルを抜いて使用を中止してください。
+> - **分解・改造をしない**: 本体の分解、改造、内部回路への接触は感電・故障の原因となるほか、保証の対象外となります。
+
+> [!CAUTION]
+> - **排熱を妨げない**: 配信卓やラック周辺など機材が密集する場所では、本体の上に物を載せたり通気をふさいだりしないでください。
+> - **付属ケーブルを使う**: 本体上部の USB-C 端子はスクリューロック式です。抜けによる配信中の切断や端子破損を防ぐため、付属の USB-C ケーブルをご使用ください。ネジは強く締めすぎず、指先で止まる程度に留めてください。
+> - **強い衝撃・静電気を避ける**: 運搬時は緩衝材で保護し、落下や強い圧迫を避けてください。
+
+### お手入れと保管
+
+- 汚れを落とすときはケーブルをすべて抜き、乾いた柔らかい布で軽く拭いてください。アルコール・シンナー・ベンジンなどの溶剤は筐体やキートップを傷めるため使用しないでください。
+- 高温多湿や直射日光の当たる場所、ほこりの多い場所を避けて保管してください。
 
 ---
 
 <a id="section-3"></a>
 
-## 3. 動作環境
+## 3. 各部の名称と端子
 
-- **vMix モード**
-  - vMix 29以降  
-    - v28以前のvMixでは、`Stinger5～8`、`OverlayInput5～8`、Mixの選択や一部のTransitionに対応していない可能性があります。
-  - (USB接続) Windows 11
-  - (USB接続) データ転送可能なUSB-Cケーブル(USB 1.1 Full-speed)
-  - (LAN接続) 100BASE-TX（100Mbps）規格に対応したネットワーク
-    - 10GBASE-T / 2.5GBASE-T のポートではリンクしないことがあります（[3.1](#section-3-1)）。
-- **ATEM モード**
-  - Blackmagic ATEM スイッチャー（Ethernet 接続に対応するもの）
-  - 本機と ATEM を同一ネットワークに接続できること
+![Iryx Transition Control SW-01 各部名称・端子配置（模式図）](./assets/sw01/ports-and-layout.svg)
 
 <a id="section-3-1"></a>
 
-### 3.1 本体の端子と電源
+### 3.1 端子一覧と給電方法
 
-本機は有線LANポートと3つのUSBポートを備えており、USB給電のほか **PoE（Power over Ethernet）給電**にも対応しています。
+本機は有線 LAN ポート1口と、用途の異なる USB ポート3口を備えています。給電方法は **USB 給電** と **PoE（LAN ケーブル経由の給電）** の2種類です。
 
-| 端子 | 位置 | 用途 |
-| :--- | :--- | :--- |
-| LANポート | 背面 | 有線LAN通信（100BASE-TXまで）、および PoE 給電 |
-| USB-Cポート（給電専用） | 本体上部（LANポートに近い側） | 電源供給専用（データ通信には非対応） |
-| USB-Cポート（データ通信 & 給電用） | 本体上部（LANポートから2番目） | PCとのUSB接続（ネットワークアダプター / USBストレージ）および本体への給電 |
-| USBポート（ハブパススルー） | 本体左側面 | PCに接続したときUSBハブとして機能 |
+| 番号 | 端子 | 位置 | 用途・注意点 |
+| :---: | :--- | :--- | :--- |
+| ⑤ | **LAN ポート（PoE 対応）** | 背面 | 有線 LAN 通信（100BASE-TX まで）と PoE 給電に対応します。 |
+| ⑥ | **USB-C（給電専用）** | 本体上部（LAN ポートに近い側） | 電源供給専用です。PC とのデータ通信には使えません。 |
+| ⑦ | **USB-C（データ通信 & 給電用）** | 本体上部（LAN ポートから2番目） | PC との USB 接続（ネットワークアダプター／USB ストレージ）と給電の両方に使います。 |
+| ⑧ | **USB ポート（ハブパススルー）** | 本体左側面 | ⑦のポートで PC と接続しているとき、周辺機器用の USB ハブとして機能します。 |
 
-- PoE対応のスイッチングハブ等に接続する場合は、LANケーブル1本で通信と給電をまかなえます。
-- PCとUSB接続する場合は「データ通信 & 給電用」ポートを使用します。
-- 本体上部のUSB-C端子は**USB-Cロック機構**に対応しており、付属のUSB-Cケーブルでスクリューロックできます。**付属ケーブルの使用を推奨します。**
-
-#### LAN の通信速度（100BASE-TXまで）
-
-本機のLANポートは 100BASE-TX（100Mbps）までです。制御用の通信量は少ないため、100Mbps で十分です。
-
-10GBASE-T（10G）や 2.5GBASE-T（2.5G）のポートに直接接続すると、速度の自動調整（オートネゴシエーション）が成立せずリンクしない、または接続が不安定になることがあります。次のいずれかで接続してください。
-
-- 1000BASE-T（1Gbps）以下のポートに接続する
-- スイッチ側のポート速度を 100Mbps 固定（オートネゴシエーション無効）に設定する
-- 100BASE-TX 対応のスイッチングハブを経由して接続する
+- **PoE 対応スイッチングハブを使う場合**: LAN ケーブル1本だけで通信と給電ができます。USB ケーブルの接続は不要です。
+- **PC と USB 接続する場合（vMix モード）**: 必ず **⑦「データ通信 & 給電用」ポート** をお使いください。⑥「給電専用」ポートでは PC に認識されません。
+- **USB-C ロック機構**: 本体上部の USB-C 端子（⑥⑦）はスクリューロックに対応しています。市販の一般的な USB-C ケーブルでも動作しますが、現場での抜け防止のため付属ケーブルの使用をおすすめします。
 
 <a id="section-3-2"></a>
 
-### 3.2 動作モード（vMix / ATEM）
+### 3.2 LAN ポートの通信速度について（100BASE-TX）
 
-1 つのファームウェアに vMix 用と ATEM 用の画面・操作があり、起動時は保存されたモードのみが動作します。
-
-| モード | 制御対象 | 接続方法 | 主な用途 |
-| :--- | :--- | :--- | :--- |
-| vMix モード | vMix | 有線LAN または USB | vMix の Cut / Auto / Stinger / Overlay / Transition 操作 |
-| ATEM モード | Blackmagic ATEM | 有線LAN のみ（USB は給電のみ） | 対象 M/E の Cut / Auto、入力 1～8 の Preview / Program 切り替え |
-
-- モードはメインメニューの `[Cut]` 行から切り替えます（[4.7](#section-4-7)）。
-- 選んだモードは保存され、次回起動時も同じモードで立ち上がります。初期状態は ATEM モードです。
-- vMix と ATEM の同時操作はできません。
-- vMix のトランジション設定と ATEM の設定（Target ME、C Keys）は別々に保存されます。
+> [!IMPORTANT]
+> **10G / 2.5G 対応スイッチへの直結にご注意ください**
+> 本機の LAN ポートは **100BASE-TX（100Mbps）** まで対応しています。制御通信のデータ量はごくわずかなため、100Mbps で十分に安定動作します。
+>
+> ただし、**10GBASE-T（10G）や 2.5GBASE-T（2.5G）ポートに直接接続すると、リンクしない・接続が不安定になる**場合があります。次のいずれかの方法で接続してください。
+> 1. **1000BASE-T（1Gbps）以下** のポートに接続する
+> 2. スイッチ側の管理画面で、対象ポートの速度を **100Mbps 固定**（オートネゴシエーション無効）に設定する
+> 3. **100BASE-TX 対応のスイッチングハブ** を経由して接続する
 
 ---
 
 <a id="section-4"></a>
 
-## 4. 使用方法
+## 4. クイックスタート（はじめての接続）
+
+お使いの環境に合わせて、次の3通りから接続方法を選んでください。
+
+![USB 直結と有線 LAN / PoE 接続のイメージ](./assets/sw01/workflow-overview.jpg)
+
+<sub>左：PC と USB-C ケーブル1本で直結する構成（vMix モード）　／　右：スイッチングハブ経由でネットワーク接続する構成（vMix・ATEM モード）</sub>
+
+```mermaid
+flowchart TB
+    subgraph PatternA["A. vMix × USB 接続（PC 直結）"]
+        direction LR
+        PC_A["vMix PC<br/>(Windows 11)<br/>172.31.x.2"] <-->|"USB-C<br/>(データ通信 & 給電ポート)"| SW_A["SW-01<br/>172.31.x.1"]
+    end
+
+    subgraph PatternB["B. vMix × 有線 LAN 接続"]
+        direction LR
+        PC_B["vMix PC"] <-->|"LAN"| HUB_B["スイッチングハブ<br/>(1Gbps 以下 / PoE 推奨)"]
+        HUB_B <-->|"LAN (通信 + PoE給電)"| SW_B["SW-01<br/>(vMix モード)"]
+    end
+
+    subgraph PatternC["C. ATEM × 有線 LAN 接続（出荷時モード）"]
+        direction LR
+        ATEM_C["Blackmagic ATEM<br/>(例: 192.168.1.10)"] <-->|"LAN"| HUB_C["スイッチングハブ<br/>(1Gbps 以下 / PoE 推奨)"]
+        HUB_C <-->|"LAN (通信 + PoE給電)"| SW_C["SW-01<br/>(ATEM モード)"]
+    end
+```
 
 <a id="section-4-1"></a>
 
-### 4.1 接続方法
+### 4.1 vMix × USB 接続（PC 直結）
 
-<a id="section-4-1-1"></a>
+Windows 11 PC と本機を USB ケーブル1本で繋ぐ、もっとも手軽な接続方法です。ネットワーク設定の手間なくすぐ使い始められます。
 
-#### 4.1.1 接続方法(vMix・USBモード)
+1. 付属の USB-C ケーブルで、PC と本機上部の **「データ通信 & 給電用」ポート（⑦）** を接続します。
+2. 出荷時は ATEM モードのため、画面が ATEM 表示になっている場合は **vMix モード** へ切り替えます（[6.3 モードの切り替え](#section-6-3)）。
+3. `MENU` → `[1] Settings` → `[3] Link Mode` を開き、**`USB`** を選んで保存します（本体が自動で再起動します）。
+4. 再起動後、PC 側で本機がネットワークアダプターとして自動認識され、IP アドレスが自動で割り当てられます（本機：`172.31.x.1`、PC：`172.31.x.2`）。
+5. PC で vMix を起動し、本機画面の `Status` が緑色で **`connected`** になれば接続完了です。
 
-PCと本機の「データ通信 & 給電用」USBポートを、データ転送対応のUSBケーブルで接続してください。  
-イーサネットアダプターとして認識され、PC側のIPに `172.31.x.2`、本機に `172.31.x.1` が設定されます（第3オクテット `x` は設定で変更できます）。  
-複数台を同一PCに接続する場合は、第3オクテット（`x`）を変更してIPの重複を避けてください。
-
-<a id="section-4-1-2"></a>
-
-#### 4.1.2 接続方法(vMix・LANモード)
-
-本機にLANケーブルを接続してください（PoE非対応環境ではUSBでも給電）。DHCP対応環境では、IPが自動で設定されます。  
-vMixのIPは `Settings → LAN → 1: vMix IP` で設定します。
-
-DHCPの取得中は、IP行が `IP (DHCP...): ---.---.---.---`（黄色）になります。DHCPサーバが無い環境では約30秒後に `192.168.1.100/24`（ゲートウェイ `192.168.1.1`）へ切り替わり、`IP (DHCP failed): 192.168.1.100`（赤色）と表示されます。vMix用PCと同じサブネットで使う場合は、`Settings → LAN → 3: Static IP` で固定IPを設定してください。
-
-<a id="section-4-1-3"></a>
-
-#### 4.1.3 接続方法(ATEMモード)
-
-ATEM と同じネットワークへLANケーブルを接続してください（PoE非対応環境ではUSBでも給電）。ATEM モードの USB は給電のみで、PC からは認識されません。
-
-1. ATEM 本体の IP アドレスを確認します（ATEM Software Control などで確認できます）。
-2. 本機の `Settings → LAN → 1: ATEM IP` で、接続先の ATEM IP を設定します。
-3. 本機の LAN 側 IP は通常 DHCP で取得します。固定IPにする場合は `Settings → LAN → 2: IP` で `Static` を選び、`3: Static IP` で値を設定します。
-
-ATEM IP の初期値は `192.168.1.10` です。
+> [!TIP]
+> **同じ PC に本機を複数台接続するとき**
+> IP アドレスの重複を防ぐため、2台目以降は `Settings` → `[2] USB` → `2: USB DHCP` でサブネット番号（`172.31.x.0/30` の `x`）を別の値に変更して保存してください。
 
 <a id="section-4-2"></a>
 
-### 4.2 メイン画面の表示内容
+### 4.2 vMix × 有線 LAN 接続
 
-<a id="section-4-2-1"></a>
+配信卓から離れた PC の vMix を操作したい場合や、PoE 給電で配線をすっきりさせたい場合におすすめです。
 
-#### 4.2.1 vMixモード
+1. 本機背面の **LAN ポート（⑤）** を、vMix 用 PC と同じネットワークのスイッチングハブに接続します。PoE 非対応のハブを使う場合は、本体上部の USB-C ポートからも給電してください。
+2. vMix モードで起動し、`MENU` → `[1] Settings` → `[3] Link Mode` が **`LAN`** になっていることを確認します。
+3. `Settings` → `[1] LAN` → `1: vMix IP` を開き、vMix を起動している PC の IP アドレスを入力して `Auto` で保存します（再起動します）。
+4. 本機の IP アドレスは、ルーターなど DHCP サーバーがある環境では自動取得されます。画面の `Status` が緑色の **`connected`** になれば接続完了です。
 
-| 表示項目 | 内容 | 補足 |
-| :--- | :--- | :--- |
-| PRV / PGM | プレビュー・プログラムの入力番号 | 画面上部に大きく表示。番号は ACTS で即時更新 |
-| Mix | `Main` または `Mix 2`～`Mix 16` | 操作対象のMix |
-| Status | `connected` / `disconnected` | vMixとの接続状態（接続時は緑、切断時は赤） |
-| Controller IP | 本機のIPv4 | DHCP取得中は黄字で `IP (DHCP...):`、失敗時は赤字で `IP (DHCP failed):` |
-| vMix IP | 接続先vMixのIP | 設定値 |
-| UP | 起動からの経過時間 | フッター右端に `UP 12m`、`UP 1h02m` のように表示 |
-
-<a id="section-4-2-2"></a>
-
-#### 4.2.2 ATEMモード
-
-| 表示項目 | 内容 | 補足 |
-| :--- | :--- | :--- |
-| Status | `ready` / `connecting` / `disconnected` | `ready` は緑、`connecting` は黄、`disconnected` は赤（起動直後は `starting`） |
-| Controller IP | 本機のIPv4 | DHCP取得中は黄字で `IP (DHCP...):`、失敗時は赤字で `IP (DHCP failed):` |
-| ATEM IP | 接続先ATEMのIP | 設定値 |
-| Next | 次に実行されるトランジション | `Next: Mix 25f` のように種別とレート（フレーム）を表示 |
-| TARGET ME | 操作対象のM/E | `M/E: 2` のように設定中のM/Eを表示。接続台数に存在しない場合は `M/E: 2 (Unavailable)` と赤字で表示 |
-| PRV / PGM | プレビュー・プログラムの入力名 | 選択中のM/Eの現在入力（左がPRV、右がPGM）。ATEMの `InPr` 名（例: `Camera 1`）を大きく表示し、下に `SRC 1` のように元番号を表示。名前が無い場合は番号のみ |
-| UP | 起動からの経過時間 | フッター右端に `UP 12m`、`UP 1h02m` のように表示 |
+> [!NOTE]
+> **DHCP サーバーがない現場ネットワークで使う場合**
+> 起動直後は `IP (DHCP...): ---.---.---.---`（黄字）と表示され、約30秒経っても取得できないと **`IP (DHCP failed): 192.168.1.100`**（赤字、サブネット `/24`・ゲートウェイ `192.168.1.1`）に切り替わります。
+> 固定 IP で運用する場合は、`Settings` → `[1] LAN` → `2: IP` を **`Static`** に変更し、`3: Static IP` で vMix 用 PC と同じサブネットの IP アドレスを設定してください。
 
 <a id="section-4-3"></a>
 
-### 4.3 メニュー内のボタン対応（共通）
+### 4.3 Blackmagic ATEM × 有線 LAN 接続
 
-| 物理ボタン | 意味 |
-| :--- | :--- |
-| Custom 1 | 1行目の項目を選ぶ。編集画面では上移動・桁を左へ |
-| Custom 2 | 2行目の項目を選ぶ。編集画面では下移動・桁を右へ |
-| Custom 3 | 3行目の項目を選ぶ。編集画面では値を減らす |
-| Custom 4 | 4行目の項目を選ぶ。編集画面では値を増やす |
-| Auto | 決定（確認画面では1秒長押し） |
-| Cut | 5行目の項目を選ぶ（メインメニューでは `[Cut] Help (QR)`） |
+出荷時の初期モードは **ATEM モード** です。ATEM とは有線 LAN で接続します。
 
-<a id="section-4-4"></a>
+> [!IMPORTANT]
+> ATEM モードでは、USB ポートは **給電専用** として動作します。PC に USB 接続しても機器としては認識されません。
 
-### 4.4 メニュー階層
-
-設定編集画面は `Auto` で確定します。再起動が不要な設定（ATEM Target ME、C Keys、Transition Settings など）は `Back` でも変更を保存して即時反映します。再起動が必要な設定（LAN Static IP、LAN IP Mode、Link Mode、USB DHCP、vMix IP、ATEM IP）は、画面のヒントに `save + reboot` と表示され、保存後に再起動します。
-
-以下のツリーは vMix モードのものです。ATEM モードのメニューは [4.4.7](#section-4-4-7) を参照してください。
-
-<a id="section-4-4-1"></a>
-
-#### 4.4.1 メインメニュー
-
-| 行 | 選択 | 遷移先 |
-| :--- | :--- | :--- |
-| [1] | Settings | Settings → System（システム設定の入口） |
-| [2] | Developer | ファームウェア・ビルド情報（読み取り専用） |
-| [3] | License | オープンソースソフトウェアのライセンス抜粋 |
-| [4] | Switch to ATEM | モード切替の確認画面（`Auto` 1秒長押しで実行） |
-| [Cut] | Help (QR) | マニュアルURLとQRコード。`Back` でメインメニューに戻る |
-
-Developer 画面では `Back` 以外の操作はありません。Reboot はメインメニューから削除されています。
-
-Settings（System）の入口は次のとおりです。
-
-- `[1] LAN`: LAN 側の設定
-- `[2] USB`: USB 側の設定
-- `[3] Link Mode`: 接続方法（LAN / USB）の切替
-- `[4] Transition Settings`: vMix トランジション設定
-- `[Cut] Always-on: ON/OFF`: vMix モードのキー LED 常時点灯を切替
-
-<a id="section-4-4-2"></a>
-
-#### 4.4.2 LAN 配下（vMix モード）
-
-- 1: vMix IP → vMix の IP を編集。保存すると再起動します
-- 2: IP: DHCP または Static → LAN IP モードの切替と保存（再起動）。待機中は `(waiting)`、失敗時は `(failed)` が付きます
-- 3: Static IP → 固定IPの編集と保存（再起動）
-
-ATEM モードでは 1 行目が `1: ATEM IP` に変わります（[4.4.7](#section-4-4-7)）。
-
-<a id="section-4-4-3"></a>
-
-#### 4.4.3 USB 配下
-
-- 1: vMix IP → USBテザー時のPC側アドレスを表示（読み取り専用）
-- 2: USB DHCP → `172.31.x.0/30` の x を変更。保存すると再起動します
-
-<a id="section-4-4-4"></a>
-
-#### 4.4.4 Link Mode
-
-LAN と USB を選択します。保存すると再起動します。
-
-<a id="section-4-4-5"></a>
-
-#### 4.4.5 Transition Settings
-
-| 行 | 項目 | 内容 |
-| :--- | :--- | :--- |
-| 0 | Mix | Main または Mix 2～16 |
-| 1 | Cut mode | `Cut` / `CutDirect` |
-| 2 | Cut: when | `Press`（押下時） / `Release`（リリース時） |
-| 3 | Auto: when | 同上 |
-| 4 | Custom 1-4: when | 同上 |
-| 5 | Custom button function | Main: `Stinger` / `Overlay` / `Transition Buttons` / `Preview Input` / `CutDirect`。Mix 2～16: `Stinger` / `Preview Input` |
-| 6 | Auto type | Auto ボタン用のトランジション種別 |
-| 7 | Auto type (Shift) | Shift+Auto 用 |
-| 8 | Auto duration | Auto Transitionの時間（10ms単位） |
-| 9 | Auto duration (Shift) | Shift 側の時間 |
-| 10 | Factory reset | 初期値に戻す（`Auto` 1秒長押しで実行） |
-
-<a id="section-4-4-6"></a>
-
-#### 4.4.6 Help / License
-
-Help はメインメニューの `[Cut] Help (QR)` から開き、マニュアルURLとQRコードを表示します。`Back` でメインメニューに戻ります。  
-License は主要なOSS名とライセンス種別を抜粋して表示します。
-
-<a id="section-4-4-7"></a>
-
-#### 4.4.7 ATEM モードのメニュー
-
-メインメニュー
-
-| 行 | 選択 | 内容 |
-| :--- | :--- | :--- |
-| [1] | Settings | ATEM の設定メニュー |
-| [2] | Developer | ビルド情報 |
-| [3] | License | オープンソースソフトウェアのライセンス一覧 |
-| [4] | Switch to vMix | モード切替の確認画面（`Auto` 1秒長押しで実行） |
-| [Cut] | Help (QR) | マニュアルURLとQRコード。`Back` でメインメニューに戻る |
-
-Settings
-
-| 行 | 項目 | 内容 |
-| :--- | :--- | :--- |
-| [1] | LAN | `1: ATEM IP` / `2: IP: DHCP / Static` / `3: Static IP` |
-| [2] | Target ME | 操作対象の M/E |
-| [3] | C Keys | Custom 1～4 の押下動作と Shift 併用時の動作（[4.6](#section-4-6)） |
-| [4] | Restart | 再起動の確認（`Auto` 1秒長押しで実行） |
-| [Cut] | Always-on: ON/OFF | ATEM モードのキー LED 常時点灯を切替 |
-
-ATEM モードには USB メニュー、vMix IP、Link Mode、Transition Settings はありません。
-
-<a id="section-4-5"></a>
-
-### 4.5 設定項目と vMix 側の対応
-
-| 項目 | 設定内容 | 備考 | 機能説明 |
-| :--- | :--- | :--- | :--- |
-| 対象Mix | Main Mix, Mix 2～16 | デフォルトは Main Mixを使用。 | Main以外の場合に一部の動作が変更 |
-| Cut動作 | `Cut`, `CutDirect` | Main Mix のみ。Mix 2～16 は `Cut` 固定 | `Cut`はPreviewとProgramを入れ替え。`CutDirect`ではProgramのみ変更 |
-| Auto | トランジション種別・継続時間 | 通常とShiftで別々に設定可能 | |
-| Custom button function| カスタムボタンの動作内容 | `Stinger`で`Stinger1~8`, `Overlay`で`OverlayInput1~8`, `Transition buttons`で`Transition1~4`(Shift非対応)を起動。`Overlay`,`Transition buttons`,`CutDirect`はMix2~16指定時は使用不可能。`Preview Input`は`PreviewInput`、`CutDirect`は`CutDirect`をInput指定で起動。 | Transition1~4の際はvMixのUI上のトランジションボタンを起動 |
-
-Mixによる制約や各Functionの詳細は、vMix公式の[Shortcut Function Reference](https://www.vmix.com/help29/ShortcutFunctionReference.html)を参照してください。
-
-#### Preview Input / CutDirect
-
-- `Preview Input`: Custom 1～4 は入力 1～4、Shift+Custom 1～4 は入力 5～8 を Preview に送ります。
-- `CutDirect`: Custom 1～4 は入力 1～4、Shift+Custom 1～4 は入力 5～8 を `CutDirect` で Program に送ります。vMix へは `FUNCTION CutDirect Input=N` を送ります。Preview は変更しません。
-- `Preview Input` は Mix 2～16 でも選択でき、末尾に `&Mix=M` が付きます。`CutDirect` は Mix パラメータ非対応のため Main Mix のみです。
-- vMix へは `FUNCTION PreviewInput Input=N` / `FUNCTION CutDirect Input=N` を送ります。`Preview Input` の Mix 2～16 では末尾に `&Mix=M`（Mix 2 は `Mix=1`）が付きます。
-- 全 Mix の Program / Preview は vMix の `ACTS` 購読と接続直後の取得でキャッシュされ、Mix を切り替えても問い合わせ直しは不要です。
-
-<a id="section-4-6"></a>
-
-### 4.6 ATEM モードの操作対応
-
-操作対象は `Settings → [2] Target ME` で選んだ M/E です。
-
-| 本機の操作 | ATEM 側の動作 |
-| :--- | :--- |
-| Custom 1～4 | 入力 1～4 を `Press` 設定のバスへ変更 |
-| Shift + Custom 1～4 | `Shift` 設定に応じたバス・入力（1～4 または 5～8）へ変更 |
-| Cut | 対象M/EのCut |
-| Auto | 対象M/EのAutoトランジション（種別・時間はATEM側の設定） |
-
-Custom 1～4 の割り当ては `Settings → [3] C Keys` で変更します（初期値は `Press = PRV`、`Shift = Follow`）。
-
-| 設定 | 値 | 動作 |
-| :--- | :--- | :--- |
-| Press | `PRV` | 入力 1～4 を Preview バスで選択 |
-| Press | `PGM` | 入力 1～4 を Program バスへ直接切り替え |
-| Shift | `Follow` | 通常押下と同じ |
-| Shift | `PGM 1-4` / `PRV 1-4` | 入力 1～4 を Program / Preview バスへ |
-| Shift | `PRV 5-8` / `PGM 5-8` | 入力 5～8 を Preview / Program バスへ |
-
-vMix モードの `Cut mode`、`Cut: when`、`Auto duration`、`Custom button function` は ATEM モードでは使いません。ATEM のトランジション種別・時間・Stinger は ATEM 本体または ATEM Software Control で設定してください。
-
-<a id="section-4-7"></a>
-
-### 4.7 モードの切り替え（vMix / ATEM）
-
-| 現在のモード | メインメニュー | 切替後 |
-| :--- | :--- | :--- |
-| vMix | `[4] Switch to ATEM` | ATEM モードで再起動 |
-| ATEM | `[4] Switch to vMix` | vMix モードで再起動 |
-
-- 切り替えると本体が再起動し、現在のモードの接続は切れます。
-- vMix の設定と ATEM の設定（Target ME、C Keys）は保存されたまま残ります。vMix と ATEM の接続先 IP もそれぞれ別に保存されます。
-
-<a id="section-4-8"></a>
-
-### 4.8 キー LED
-
-| モード | キー・状態 | 点灯 |
-| :--- | :--- | :--- |
-| vMix | 押下中 | 白（64,64,64）。タリーより押下が優先 |
-| vMix | Custom 1〜4（Preview Input / CutDirect 選択時・非押下） | 選択 Mix の PGM 入力 = 赤（96,0,0）、PRV 入力 = 緑（0,96,0）。Shift 押下中は入力 5〜8 のタリー |
-| vMix | 上記以外の非押下 | Always-on ON なら淡い白（32,32,32）、OFF なら消灯 |
-| ATEM | MENU / BACK / CUT | Always-on ON なら白（32,32,32）、OFF なら消灯 |
-| ATEM | SHIFT | 非押下は消灯。押下中だけ明るい白（96,96,96） |
-| ATEM | AUTO | 通常は Always-on に従う（ON で白32、OFF で消灯）。Target ME でトランジション実行中は赤（96,0,0）。押下では色を変えない |
-| ATEM | Custom 1〜4 | 選択中の M/E で PGM 入力 = 赤（96,0,0）、PRV 入力 = 緑（0,96,0）。どちらでもなければ Always-on ON で白32、OFF で消灯 |
-| 共通 | メニューの UI ヒント | ティール（0,96,96）を最優先で表示 |
-
-- Always-on は `Settings → [Cut] Always-on: ON/OFF` でモードごとに別々に設定・保存します。既定値は vMix / ATEM とも ON です。
-- ATEM の PGM / PRV の色は `Settings → [2] Target ME` で選んだ M/E に追従します。Target ME が接続台数の範囲外（Unavailable）のときはタリーを表示しません。
-- `Settings → [3] C Keys` で Shift 側を `PRV 5-8` / `PGM 5-8` に設定している場合、Shift を押している間だけ Custom 1〜4 は入力 5〜8 のタリーを表示します。
-- vMix の PGM / PRV タリーは、Custom button function が `Preview Input` / `CutDirect` のときだけ有効です。Stinger / Overlay / Transition Buttons では押下白＋Always-on の点灯のままです。
-- vMix の入力タリーは、全 Mix の `ACTS` キャッシュを毎フレーム参照します。設定変更・Shift 押下・Mix 変更は次のフレームから追従します。
-- LED の RGB 値は WS2812 へそのまま出力され、モードごとの輝度補正はありません。
+1. ATEM 本体と同じネットワークのスイッチングハブに、本機背面の **LAN ポート（⑤）** を接続します（PoE 非対応環境では USB でも給電します）。
+2. ATEM Software Control などで、ATEM 本体の IP アドレスを確認します。
+3. 本機の `MENU` → `[1] Settings` → `[1] LAN` → `1: ATEM IP` を開き、確認した ATEM の IP アドレスを入力して `Auto` で保存します（出荷時の初期値は `192.168.1.10` です）。
+4. 固定 IP が必要な環境では、`Settings` → `[1] LAN` → `2: IP` で `Static` を選び、`3: Static IP` を設定します。
+5. 再起動後、メイン画面の `Status` が緑色の **`ready`** になれば操作できます。
 
 ---
 
 <a id="section-5"></a>
 
-## 5. 免責事項
+## 5. 画面の見かたと基本操作
 
-本機を使用したことによる本番配信の停止、vMix や ATEM のフリーズ、接続PCの故障、その他一切の二次的損害について、開発者は責任を負いかねます。  
-重要な現場で使用される際は、必ず事前の検証とバックアップ体制の確保をお願いいたします。
+<a id="section-5-1"></a>
 
-**本機の分解、解析、および内蔵ソフトウェアの抽出・転用、転売・譲渡を固く禁止します。**
+### 5.1 メイン画面の表示内容
+
+電源を入れると、通常は接続状態や現在の入力を表示するメイン画面が表示されます。
+
+![メイン画面の見かた（vMix モード / ATEM モード）](./assets/sw01/screen-overview.svg)
+
+#### vMix モードのメイン画面
+
+| 表示項目 | 表示内容 | 見かた・補足 |
+| :--- | :--- | :--- |
+| **PRV / PGM** | プレビュー・プログラムの入力番号 | 画面上部に大きく表示され、切り替えに合わせて即時更新されます。 |
+| **Mix** | 操作対象の Mix | `Main` または `Mix 2`〜`Mix 16` を表示します。 |
+| **Status** | vMix との接続状態 | **緑**：`connected`（接続中）／**赤**：`disconnected`（切断） |
+| **Controller IP** | 本機の IP アドレス | DHCP 取得中は黄字 `IP (DHCP...):`、失敗時は赤字 `IP (DHCP failed):` |
+| **vMix IP** | 接続先 vMix の IP アドレス | 設定している接続先を表示します。 |
+| **UP** | 起動からの経過時間 | 画面右下に `UP 12m`、`UP 1h02m` のように表示されます。 |
+
+#### ATEM モードのメイン画面
+
+| 表示項目 | 表示内容 | 見かた・補足 |
+| :--- | :--- | :--- |
+| **Status** | ATEM との接続状態 | **緑**：`ready`／**黄**：`connecting`／**赤**：`disconnected`（起動直後は `starting`） |
+| **Controller IP** | 本機の IP アドレス | DHCP 取得中は黄字 `IP (DHCP...):`、失敗時は赤字 `IP (DHCP failed):` |
+| **ATEM IP** | 接続先 ATEM の IP アドレス | 設定している接続先を表示します。 |
+| **Next** | 次のトランジション設定 | `Next: Mix 25f` のように、ATEM 側で設定中の種別とフレーム数を表示します。 |
+| **TARGET ME** | 操作対象の M/E | `M/E: 2` のように表示します。接続中の ATEM に存在しない M/E を選んでいる場合は、赤字で `M/E: 2 (Unavailable)` と表示されます。 |
+| **PRV / PGM** | プレビュー・プログラムの入力名 | 左が PRV、右が PGM です。ATEM に設定された入力名（例：`Camera 1`）を大きく表示し、下に元番号（例：`SRC 1`）を表示します。入力名がない場合は番号のみ表示します。 |
+| **UP** | 起動からの経過時間 | 画面右下に `UP 12m`、`UP 1h02m` のように表示されます。 |
+
+<a id="section-5-2"></a>
+
+### 5.2 基本キーとメニュー操作
+
+メイン画面で `MENU` キーを押すとメニュー画面が開きます。メニュー表示中は、画面に表示される行番号に合わせて次のようにキーを使います。
+
+| キー | 通常画面での役割 | メニュー・設定画面での役割 |
+| :--- | :--- | :--- |
+| **MENU** | メインメニューを開く | — |
+| **BACK** | — | 前の画面に戻る（再起動不要な設定は保存して反映） |
+| **SHIFT** | 他のキーと同時押しで拡張操作 | — |
+| **Custom 1** | 割り当て機能の実行 | 1行目の項目を選ぶ ／ 編集画面では上移動・桁を左へ移動 |
+| **Custom 2** | 割り当て機能の実行 | 2行目の項目を選ぶ ／ 編集画面では下移動・桁を右へ移動 |
+| **Custom 3** | 割り当て機能の実行 | 3行目の項目を選ぶ ／ 編集画面では値を減らす |
+| **Custom 4** | 割り当て機能の実行 | 4行目の項目を選ぶ ／ 編集画面では値を増やす |
+| **AUTO** | Auto トランジションを実行 | 決定・保存（確認画面では **1秒長押し** で実行） |
+| **CUT** | Cut を実行 | 5行目の項目を選ぶ（メインメニューでは `[Cut] Help (QR)`、Settings では `[Cut] Always-on`） |
+
+#### 設定の保存と再起動のルール
+
+- **即時反映される設定**: `Auto` で確定するほか、`Back` で戻った場合も自動で保存・反映されます（対象：Transition Settings、ATEM Target ME、C Keys、Always-on など）。
+- **再起動が必要な設定**: 画面下部に `save + reboot` と案内が表示されます。`Auto` で保存すると本体が自動で再起動します（対象：vMix IP、ATEM IP、LAN IP Mode、Static IP、Link Mode、USB DHCP）。
+
+<a id="section-5-3"></a>
+
+### 5.3 キー LED の点灯状態
+
+全9キーのバックライト LED が、放送状態や操作ガイドを色で知らせます。
+
+![キー LED の点灯状態と意味（早見表）](./assets/sw01/led-guide.svg)
+
+| モード | キー・状況 | LED の光り方 |
+| :--- | :--- | :--- |
+| **共通** | メニュー画面で操作できるキー | **青緑**（最優先で表示） |
+| **vMix** | いずれかのキーを押している間 | **白**（タリー表示より押下を優先） |
+| **vMix** | `Custom 1〜4`（`Preview Input` / `CutDirect` 設定時・非押下） | 選択中 Mix の **PGM = 赤**、**PRV = 緑**（`Shift` 押下中は入力 5〜8 のタリーを表示） |
+| **vMix** | 上記以外の非押下時 | `Always-on` が ON なら **淡い白**、OFF なら **消灯** |
+| **ATEM** | `MENU` / `BACK` / `CUT` | `Always-on` が ON なら **淡い白**、OFF なら **消灯** |
+| **ATEM** | `SHIFT` | 通常は **消灯**、押している間だけ **明るい白** |
+| **ATEM** | `AUTO` | 通常は `Always-on` に準拠。対象 M/E の **トランジション実行中は赤**（押下では色を変えません） |
+| **ATEM** | `Custom 1〜4` | 選択中 M/E の **PGM = 赤**、**PRV = 緑**。どちらでもなければ `Always-on` に準拠 |
+
+- **常時点灯（Always-on）の切り替え**: `Settings` → `[Cut] Always-on: ON/OFF` で切り替えられます。初期値は vMix / ATEM とも **ON** で、モードごとに別々に保存されます。暗いスタジオでまぶしさを抑えたいときは OFF にしてください。
+- **ATEM の Shift タリー**: `C Keys` で Shift 側を `PRV 5-8` または `PGM 5-8` にしている場合、`Shift` を押している間だけ `Custom 1〜4` が入力 5〜8 のタリーに切り替わります。また、`Target ME` が `Unavailable` のときはタリーを表示しません。
+- **vMix のタリー条件**: `Custom button function` が `Stinger` / `Overlay` / `Transition Buttons` のときは入力タリーは表示されず、通常の白点灯／消灯になります。
 
 ---
 
 <a id="section-6"></a>
 
-## 6. ライセンス表示について
+## 6. モード別の操作と設定
 
-本機のソフトウェアは、多数のオープンソースソフトウェアを利用して構築されています。MITまたはApache 2.0等のライセンスに基づき、著作権表示を条件に利用を許可されています。  
-画面上の License に主要名の抜粋が表示されます。詳細な一覧やライセンス全文が必要な場合は、下記の連絡先までご請求ください。
+<a id="section-6-1"></a>
+
+### 6.1 vMix モード
+
+#### Custom 1〜4 ボタンの機能（Custom button function）
+
+`Settings` → `[4] Transition Settings` → `Custom button function` で、`Custom 1〜4` の動作を5種類から選べます。
+
+| 設定値 | Custom 1〜4 の動作 | Shift + Custom 1〜4 の動作 | Mix 2〜16 での対応 |
+| :--- | :--- | :--- | :---: |
+| **Stinger** | Stinger 1〜4 を実行 | Stinger 5〜8 を実行 | 対応 |
+| **Overlay** | Overlay 1〜4 の ON/OFF | Overlay 5〜8 の ON/OFF | Main Mix のみ |
+| **Transition Buttons** | vMix 画面の Transition 1〜4 を実行 | （Shift 非対応） | Main Mix のみ |
+| **Preview Input** | 入力 1〜4 をプレビュー（PRV）に選択 | 入力 5〜8 をプレビュー（PRV）に選択 | 対応 |
+| **CutDirect** | 入力 1〜4 を直接プログラム（PGM）へ切替（PRV は維持） | 入力 5〜8 を直接プログラム（PGM）へ切替（PRV は維持） | Main Mix のみ |
+
+#### Transition Settings の設定項目一覧
+
+| 番号 | 項目 | 設定できる内容 |
+| :---: | :--- | :--- |
+| 0 | **Mix** | 操作対象の Mix（`Main` または `Mix 2`〜`Mix 16`、初期値 `Main`） |
+| 1 | **Cut mode** | `Cut`（PRV と PGM を入れ替え）／`CutDirect`（PGM のみ切替）。※Mix 2〜16 は `Cut` 固定 |
+| 2 | **Cut: when** | `Cut` を実行するタイミング：`Press`（押した瞬間）／`Release`（離した瞬間） |
+| 3 | **Auto: when** | `Auto` を実行するタイミング：`Press` ／ `Release` |
+| 4 | **Custom 1-4: when** | `Custom 1〜4` を実行するタイミング：`Press` ／ `Release` |
+| 5 | **Custom button function** | 上表の5種類から選択（Mix 2〜16 では `Stinger` / `Preview Input` のみ） |
+| 6 | **Auto type** | `Auto` キーで実行するトランジション種別 |
+| 7 | **Auto type (Shift)** | `Shift + Auto` で実行するトランジション種別 |
+| 8 | **Auto duration** | `Auto` のトランジション時間（10ms 単位） |
+| 9 | **Auto duration (Shift)** | `Shift + Auto` のトランジション時間（10ms 単位） |
+| 10 | **Factory reset** | Transition Settings を初期値に戻す（`Auto` を1秒長押し） |
+
+<details>
+<summary>詳細：Auto で選べるトランジション種別・vMix 内部コマンド対応表（上級者向け）</summary>
+
+**選択できるトランジション種別の例**
+`Fade` / `Merge` / `Zoom` / `Wipe` / `Slide` / `Fly` / `CrossZoom` / `FlyRotate` / `Cube` / `CubeZoom` / `VerticalWipe` / `VerticalSlide` / `WipeReverse` / `SlideReverse` / `VerticalWipeReverse` / `VerticalSlideReverse` / `BarnDoor` / `RollerDoor` / `AlphaFade`
+
+**vMix ショートカット機能との対応**
+
+| 本機の設定 | vMix 側で実行される Function | 備考 |
+| :--- | :--- | :--- |
+| Cut (`Cut` / `CutDirect`) | `Cut` / `CutDirect` | Mix 2〜16 では `Cut` 固定 |
+| Custom: `Stinger` | `Stinger1`〜`Stinger8` | Shift で 5〜8 |
+| Custom: `Overlay` | `OverlayInput1`〜`OverlayInput8` | Main Mix のみ、Shift で 5〜8 |
+| Custom: `Transition Buttons` | `Transition1`〜`Transition4` | Main Mix のみ、Shift 非対応 |
+| Custom: `Preview Input` | `PreviewInput`（`Input=1..8`） | Mix 2〜16 では対応する `Mix` パラメータを付与（Mix 2 は `Mix=1`） |
+| Custom: `CutDirect` | `CutDirect`（`Input=1..8`） | Main Mix のみ（vMix の仕様上 Mix 指定非対応） |
+
+各機能の制約や詳細は、vMix 公式の [Shortcut Function Reference](https://www.vmix.com/help29/ShortcutFunctionReference.html) をご参照ください。
+
+</details>
+
+<a id="section-6-2"></a>
+
+### 6.2 Blackmagic ATEM モード
+
+ATEM モードでは、`Settings` → `[2] Target ME` で選択した M/E を操作します。
+
+| キー操作 | ATEM 側の動作 |
+| :--- | :--- |
+| **Custom 1〜4** | 入力 1〜4 を `C Keys` の `Press` で設定したバスへ切り替え |
+| **Shift + Custom 1〜4** | `C Keys` の `Shift` で設定したバス・入力（1〜4 または 5〜8）へ切り替え |
+| **CUT** | 対象 M/E の Cut を実行 |
+| **AUTO** | 対象 M/E の Auto トランジションを実行（種別と時間は ATEM 側の設定に従います） |
+
+#### C Keys の割り当て設定（`Settings` → `[3] C Keys`）
+
+初期値は **`Press = PRV`**、**`Shift = Follow`** です。
+
+| 項目 | 設定値 | 動作 |
+| :--- | :--- | :--- |
+| **Press** | `PRV` | 入力 1〜4 をプレビュー（PRV）バスで選択 |
+| **Press** | `PGM` | 入力 1〜4 をプログラム（PGM）バスへ直接切り替え |
+| **Shift** | `Follow` | 通常押下（Press）と同じ動作 |
+| **Shift** | `PGM 1-4` / `PRV 1-4` | 入力 1〜4 を PGM / PRV バスへ切り替え |
+| **Shift** | `PRV 5-8` / `PGM 5-8` | 入力 5〜8 を PRV / PGM バスへ切り替え |
+
+> [!NOTE]
+> ATEM のトランジション種別（Mix / Dip / Wipe / Stinger 等）やフレーム数は本機からは変更できません。ATEM 本体または ATEM Software Control で設定してください。
+
+<a id="section-6-3"></a>
+
+### 6.3 モードの切り替え（vMix ⇔ ATEM）
+
+1. メイン画面で `MENU` を押してメインメニューを開きます。
+2. `[4] Switch to ATEM`（ATEM モード中は `[4] Switch to vMix`）を選びます。
+3. 確認画面が表示されたら、**`Auto` キーを1秒長押し** します。
+4. 本機が再起動し、新しいモードで立ち上がります。
+
+- 切り替え時に現在の接続は切断されます。本番配信中の操作はお控えください。
+- vMix 用の設定（Transition Settings、vMix IP 等）と ATEM 用の設定（Target ME、C Keys、ATEM IP 等）はそれぞれ個別に保持されます。
 
 ---
 
 <a id="section-7"></a>
 
-## 7. よくある質問
+## 7. メニュー一覧・遷移マップ
 
-- Q1. vMix以外のソフトウェアには対応していますか？  
-  A1. vMix と Blackmagic ATEM に対応しています。その他のソフトウェア・機器には対応していません。
+```mermaid
+flowchart LR
+    Main["メインメニュー<br/>(MENU キー)"]
 
-- Q2. vMixに接続ができません。  
-  A2. USBモードの場合、「データ通信 & 給電用」ポートに接続し、ネットワークアダプターとして認識されているか確認してください。LANモードの場合は Status 画面の vMix IP を確認してください。
+    subgraph vMixMenu["vMix モード"]
+        direction TB
+        V1["[1] Settings"] --> VL["[1] LAN<br/>vMix IP / DHCP・Static / Static IP"]
+        V1 --> VU["[2] USB<br/>vMix IP表示 / USB DHCP"]
+        V1 --> VLink["[3] Link Mode<br/>LAN / USB 切替"]
+        V1 --> VTr["[4] Transition Settings<br/>Mix・Cut・Auto・Custom・初期化"]
+        V1 --> VLed["[Cut] Always-on: ON/OFF"]
+        V2["[2] Developer（ビルド情報）"]
+        V3["[3] License（OSS抜粋）"]
+        V4["[4] Switch to ATEM"]
+        VC["[Cut] Help (QR)"]
+    end
 
-- Q3. Mix 2~16で Cut や Custom の種別が変えられません。  
-  A3. Mix 2～16 では Cut mode は `Cut` 固定です。Custom button function は `Stinger` / `Preview Input` が選択でき、`Overlay` / `Transition Buttons` / `CutDirect` は Main Mix のみです。
+    subgraph ATEMMenu["ATEM モード"]
+        direction TB
+        A1["[1] Settings"] --> AL["[1] LAN<br/>ATEM IP / DHCP・Static / Static IP"]
+        A1 --> AME["[2] Target ME"]
+        A1 --> ACK["[3] C Keys"]
+        A1 --> AR["[4] Restart（再起動）"]
+        A1 --> ALed["[Cut] Always-on: ON/OFF"]
+        A2["[2] Developer（ビルド情報）"]
+        A3["[3] License（OSS抜粋）"]
+        A4["[4] Switch to vMix"]
+        AC["[Cut] Help (QR)"]
+    end
 
-- Q4. ATEM に接続ができません。  
-  A4. `Settings → LAN → 1: ATEM IP` が ATEM 本体の IP と一致しているか、メイン画面の `Status` が `ready` になるかを確認してください。
+    Main --> vMixMenu
+    Main --> ATEMMenu
+```
 
-- Q5. ATEM モードで PC から USB 機器として見えません。  
-  A5. ATEM モードの USB は給電のみです。ATEM とは LAN ケーブルで接続してください。
+<a id="section-7-1"></a>
 
-- Q6. vMix と ATEM を同時に操作できますか？  
-  A6. できません。本機は vMix モードと ATEM モードのどちらか一方で動作します。
+### 7.1 vMix モードのメニュー
 
-- Q7. モードを切り替えると設定は消えますか？  
-  A7. vMix のトランジション設定と ATEM の設定（Target ME、C Keys）は保存されたまま残ります。
+#### メインメニュー
 
-- Q8. ATEM モードで Cut / Auto の種別や時間を変えられますか？  
-  A8. 本機からは変更できません。ATEM 本体または ATEM Software Control で設定してください。
+| 行 | 項目 | 内容 |
+| :---: | :--- | :--- |
+| `[1]` | **Settings** | システム設定・トランジション設定の入口 |
+| `[2]` | **Developer** | ファームウェアのビルド情報（閲覧のみ、`Back` で戻る） |
+| `[3]` | **License** | 使用しているオープンソースソフトウェアのライセンス抜粋 |
+| `[4]` | **Switch to ATEM** | ATEM モードへの切り替え（確認画面で `Auto` 1秒長押し） |
+| `[Cut]` | **Help (QR)** | 本マニュアルの URL と QR コードを表示（`Back` で戻る） |
 
-- Q9. 10G / 2.5G 対応のスイッチに繋いでもリンクしません。  
-  A9. 1000BASE-T 以下のポートに接続するか、スイッチ側のポート速度を 100Mbps 固定にしてください（[3.1](#section-3-1)）。
+#### Settings 配下
 
-- Q10. 付属以外のUSB-Cケーブルを使えますか？  
-  A10. 給電・通信としては使えますが、ロック機構が使えません。付属ケーブルを推奨します。
+| 行 | 項目 | サブ項目・内容 |
+| :---: | :--- | :--- |
+| `[1]` | **LAN** | `1: vMix IP`（編集・再起動）／`2: IP`（DHCP・Static 切替、待機中は `(waiting)`・失敗時は `(failed)`）／`3: Static IP`（固定 IP 編集・再起動） |
+| `[2]` | **USB** | `1: vMix IP`（USB 接続時の PC 側アドレス表示・編集不可）／`2: USB DHCP`（`172.31.x.0/30` の `x` を変更・再起動） |
+| `[3]` | **Link Mode** | 接続方式（`LAN` / `USB`）を切り替え（保存後に再起動） |
+| `[4]` | **Transition Settings** | vMix の各種トランジション・ボタン割り当て設定（[6.1](#section-6-1)） |
+| `[Cut]` | **Always-on: ON/OFF** | vMix モード時のキー LED 常時点灯を切り替え |
+
+<a id="section-7-2"></a>
+
+### 7.2 ATEM モードのメニュー
+
+#### メインメニュー
+
+| 行 | 項目 | 内容 |
+| :---: | :--- | :--- |
+| `[1]` | **Settings** | ATEM 用の各種設定 |
+| `[2]` | **Developer** | ファームウェアのビルド情報（閲覧のみ、`Back` で戻る） |
+| `[3]` | **License** | 使用しているオープンソースソフトウェアのライセンス抜粋 |
+| `[4]` | **Switch to vMix** | vMix モードへの切り替え（確認画面で `Auto` 1秒長押し） |
+| `[Cut]` | **Help (QR)** | 本マニュアルの URL と QR コードを表示（`Back` で戻る） |
+
+#### Settings 配下
+
+| 行 | 項目 | サブ項目・内容 |
+| :---: | :--- | :--- |
+| `[1]` | **LAN** | `1: ATEM IP`（編集・再起動）／`2: IP`（DHCP・Static 切替）／`3: Static IP`（固定 IP 編集・再起動） |
+| `[2]` | **Target ME** | 操作対象とする M/E を選択 |
+| `[3]` | **C Keys** | `Custom 1〜4` の通常押下・Shift 併用時の割り当て（[6.2](#section-6-2)） |
+| `[4]` | **Restart** | 本体の再起動（確認画面で `Auto` 1秒長押し） |
+| `[Cut]` | **Always-on: ON/OFF** | ATEM モード時のキー LED 常時点灯を切り替え |
+
+> [!NOTE]
+> ATEM モードには USB メニュー、vMix IP、Link Mode、Transition Settings は表示されません。
 
 ---
 
 <a id="section-8"></a>
 
-## 8. お問い合わせ・フィードバック
+## 8. トラブルシューティング・よくある質問
 
-不具合報告、機能要望、または現場での使用感などのフィードバックを心よりお待ちしております。  
-SNSでの投稿は #Iryx をご利用ください。
+### 症状別の確認チェックリスト
 
-* 開発元: [未完成成果物研究所](https://mikanseilaboratory.github.io)
-* ファームウェア開発: [Flowing](https://github.com/FlowingSPDG)
-* 回路設計・基板筐体制作: [mizuyoukan](https://github.com/mizuyoukanao)
-* Contact: [ruk1ium@gmail.com](mailto:ruk1ium@gmail.com)
+| 症状 | 主な原因と対処方法 |
+| :--- | :--- |
+| **電源が入らない** | PoE 非対応のスイッチに繋いでいる場合は、本体上部の USB-C ポートからも給電してください。ケーブルの抜け・緩みも確認してください。 |
+| **LAN ケーブルを繋いでもリンクしない** | 10G / 2.5G ポートに直結している可能性があります。1Gbps 以下のポートへ繋ぎ直すか、スイッチ側のポート速度を 100Mbps 固定にしてください（[3.2](#section-3-2)）。 |
+| **vMix に接続できない（USB）** | 本体上部の **⑦「データ通信 & 給電用」ポート** に繋いでいるか確認してください（LAN ポートに近い側は給電専用です）。また `Settings → Link Mode` が `USB` になっているか、Windows でネットワークアダプターとして認識されているか確認してください。 |
+| **vMix に接続できない（LAN）** | メイン画面の `Controller IP` と `vMix IP` が同じネットワーク（サブネット）にあるか確認してください。DHCP が失敗（赤字表示）している場合は、固定 IP（`Static IP`）を設定してください。 |
+| **ATEM に接続できない** | `Settings → LAN → 1: ATEM IP` が ATEM 本体の IP と一致しているか確認し、メイン画面の `Status` が緑色の `ready` になるか確認してください。 |
+| **ATEM モードで PC から USB 機器として見えない** | 仕様です。ATEM モードの USB ポートは給電専用のため、ATEM とは LAN ケーブルで接続してください。 |
+| **キー LED が光らない／暗い** | `Settings → [Cut] Always-on` が `OFF` になっていないか確認してください。vMix モードの赤・緑タリーは `Custom button function` が `Preview Input` または `CutDirect` のときのみ点灯します。 |
+| **ATEM で `M/E: X (Unavailable)` と赤字表示される** | 接続中の ATEM が持っていない M/E 番号が選ばれています。`Settings → [2] Target ME` で対応する M/E（例：M/E 1）へ変更してください。 |
+
+### よくある質問（FAQ）
+
+**Q1. vMix や Blackmagic ATEM 以外のソフト・機材にも使えますか？**  
+A. 対応していません。本機は vMix および Blackmagic ATEM 専用です。
+
+**Q2. vMix と ATEM を同時に操作できますか？**  
+A. できません。1台につき vMix モードと ATEM モードのどちらか一方で動作します。
+
+**Q3. モードを切り替えると、これまで設定した内容は消えますか？**  
+A. 消えません。vMix のトランジション設定・vMix IP と、ATEM の設定（Target ME、C Keys、ATEM IP）はそれぞれ本体内に保持されます。
+
+**Q4. vMix で Mix 2〜16 を選ぶと、Cut や Custom の一部が選べません。**  
+A. vMix 側の仕様に合わせ、Mix 2〜16 では `Cut mode` は `Cut` 固定、`Custom button function` は `Stinger` と `Preview Input` のみ選択できます。`Overlay`、`Transition Buttons`、`CutDirect` は Main Mix 専用です。
+
+**Q5. ATEM モードで、Cut / Auto のトランジション種別や長さを本機から変えられますか？**  
+A. 本機からは変更できません。ATEM 本体または ATEM Software Control で設定してください。
+
+**Q6. 付属以外の市販 USB-C ケーブルを使えますか？**  
+A. データ転送対応のケーブルであれば通信・給電自体は可能ですが、スクリューロックによる抜け防止が使えません。現場でのトラブル防止のため付属ケーブルをおすすめします。
+
+**Q7. 動作が不安定になった・画面が固まった場合はどうすればよいですか？**  
+A. 接続している USB ケーブルと LAN ケーブルを一度すべて抜き、数秒待ってから再接続して再起動してください。設定を初期状態に戻したい場合は、`Transition Settings → Factory reset` を実行してください（vMix モード）。
 
 ---
+
+<a id="section-9"></a>
+
+## 9. 主な仕様
+
+| 項目 | 仕様 |
+| :--- | :--- |
+| **製品名 / 型番** | Iryx Transition Control SW-01 |
+| **対応ソフト・機器（vMix モード）** | vMix 29 以降推奨（※v28 以前は一部機能に制限あり） |
+| **対応ソフト・機器（ATEM モード）** | Ethernet 接続対応の Blackmagic ATEM スイッチャー |
+| **対応 OS（USB 接続時）** | Windows 11 |
+| **LAN インターフェース** | RJ45 × 1（100BASE-TX / 100Mbps まで、PoE 給電対応） |
+| **USB インターフェース** | 上部：USB-C（給電専用・ロック対応）× 1、USB-C（データ通信 & 給電・USB 1.1 Full-speed・ロック対応）× 1<br>左側面：USB ポート（ハブパススルー）× 1 |
+| **電源方式** | USB-C 給電 または PoE 給電 |
+| **操作キー・表示** | フルカラー LED 内蔵キー × 9、ステータス表示ディスプレイ × 1 |
+| **外形寸法** | `[要確認: 約 ___ × ___ × ___ mm（突起物含まず）]` |
+| **質量** | `[要確認: 約 ___ g（本体のみ）]` |
+| **消費電力** | `[要確認: 最大 ___ W]` |
+| **動作環境温度・湿度** | `[要確認: 0〜40℃ / 結露なきこと]` |
+
+<sub>※製品の仕様および外観は、改良のため予告なく変更することがあります。</sub>
+
+---
+
+<a id="section-10"></a>
+
+## 10. 保証・アフターサービス・免責事項
+
+> [!NOTE]
+> **［レビュー確認用注記］** 本章の保証期間・初期不良期限・送料負担等の数値条件は正式製品版向けの標準案（ドラフト）です。販売形態に合わせて確定のうえ、本注記を削除してください。
+
+### 保証および初期不良対応
+
+1. **初期不良対応（商品到着後 14 日以内）**  
+   万一、開封時の破損・付属品の不足・通常使用での動作不良など初期不良が確認された場合は、商品到着後 **14 日以内** に[カスタマーサポート](#section-11)までご連絡ください。内容確認のうえ、無償で交換または修理にて対応します（初期不良時の往復送料は当方にて負担します）。
+2. **無償保証期間（ご購入日より 6 ヶ月間）**  
+   本書に従った正常な使用状態で故障が発生した場合は、ご購入日より **6 ヶ月間** 無償で修理または同等品との交換を行います。保証の適用には、購入履歴（注文番号・領収書等）のご提示が必要です。
+3. **保証の対象外となる場合**  
+   保証期間内であっても、次のいずれかに該当する場合は無償保証の対象外（有償修理または対応不可）となります。
+   - 落下、衝撃、水濡れ、結露、異常な電源電圧など、お取り扱い上の不注意による故障・破損
+   - 本機の分解、改造、ファームウェアの不正な書き換えが行われた場合
+   - 付属以外のケーブル使用やネジの過度な締め付け等による端子破損
+   - 火災、地震、落雷その他の天災地変による故障・損傷
+   - 譲渡品・転売品・中古購入品など、正規の購入履歴が確認できない場合
+   - キートップや外装の経年摩耗・変色など、動作に支障のない外観変化
+4. **返品・キャンセルについて**  
+   初期不良を除き、お客様都合による開封後の返品・返金はお受けしておりません。あらかじめ動作環境をご確認のうえご使用ください。
+5. **修理・交換のご依頼方法**  
+   事前に[お問い合わせ窓口](#section-11)へ症状と購入情報をご連絡ください。確認後、返送先と手順をご案内します（事前連絡のない着払い発送はお受けできません）。
+
+### 免責事項
+
+- 本機の使用または使用不能によって生じた本番配信の停止、vMix や ATEM の動作停止、接続 PC・周辺機器の故障、逸失利益その他一切の二次的損害について、開発元は責任を負いかねます。重要な本番現場で使用される際は、必ず事前の動作確認とバックアップ体制をご準備ください。
+- 本機の分解、解析（リバースエンジニアリング）、および内蔵ソフトウェアの抽出・転用を禁止します。
+
+### オープンソースライセンスと商標
+
+- 本機のソフトウェアには、MIT ライセンスや Apache License 2.0 などのオープンソースソフトウェアが含まれています。本体メニューの `License` から主要なライブラリとライセンス種別を確認できます。詳細な一覧やライセンス全文が必要な場合は、下記サポート窓口までご請求ください。
+- 「vMix」は StudioCoast Pty Ltd の商標または登録商標です。「Blackmagic Design」「ATEM」は Blackmagic Design Pty. Ltd. の商標または登録商標です。「Windows」は Microsoft Corporation の米国およびその他の国における登録商標または商標です。「USB Type-C」「USB-C」は USB Implementers Forum の商標です。その他、本書に記載の会社名・製品名は各社の商標または登録商標です。
+
+---
+
+<a id="section-11"></a>
+
+## 11. カスタマーサポート・お問い合わせ
+
+不具合のご相談、修理・交換のご依頼、使い方の質問、法人導入・複数台発注のご相談は、内容に応じて以下の窓口をご利用ください。
+
+| ご用件 | 窓口 | 案内先 |
+| :--- | :--- | :--- |
+| **製品サポート・初期不良・修理・法人導入** | 公式お問い合わせフォーム | [mikansei.dev/contact](https://mikansei.dev/contact) |
+| **メールでのお問い合わせ** | サポートメール | [ruk1ium@gmail.com](mailto:ruk1ium@gmail.com) |
+| **使い方の質問・ユーザー同士の情報交換** | 公式 Discord コミュニティ | [mikansei.dev/contact](https://mikansei.dev/contact) 内の招待リンクより参加 |
+| **本マニュアルの誤記・改善要望** | GitHub Issues | [MikanseiLaboratory/manuals/issues](https://github.com/MikanseiLaboratory/manuals/issues) |
+| **最新情報・ファームウェアのお知らせ** | 公式サイト / 公式 X | [mikansei.dev](https://mikansei.dev) ／ [@MikanseiDev](https://x.com/MikanseiDev)（ハッシュタグ：`#Iryx`） |
+
+### お問い合わせ時にお知らせいただきたい情報
+
+不具合や接続トラブルのお問い合わせの際は、次の内容を添えていただくと原因の確認がスムーズです。
+
+```text
+・製品名 / 型番：Iryx Transition Control SW-01
+・購入元 / 注文番号：（初期不良・保証対応の場合）
+・ファームウェア情報：（メインメニュー → [2] Developer に表示される文字列）
+・使用モードと接続方法：（例：vMix モード / USB 接続、ATEM モード / LAN 接続 など）
+・接続先の環境：（例：Windows 11 + vMix 29 / ATEM Mini Extreme ISO など）
+・発生している症状と再現手順：
+```
+
+### 開発・制作
+
+- **開発元**: [未完成成果物研究所（Mikansei Laboratory）](https://mikansei.dev)
+- **ファームウェア開発**: [Flowing](https://github.com/FlowingSPDG)
+- **回路設計・基板筐体制作**: [mizuyoukan](https://github.com/mizuyoukanao)
