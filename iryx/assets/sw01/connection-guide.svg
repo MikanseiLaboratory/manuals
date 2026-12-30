@@ -52,8 +52,8 @@
   <!-- Mini SW-01 Icon -->
   <rect x="660" y="130" width="54" height="58" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
   <rect x="665" y="136" width="22" height="20" rx="2" fill="#0F172A" stroke="#22D3EE" stroke-width="0.8"/>
-  <rect x="667" y="138" width="8" height="10" fill="#22C55E"/>
-  <rect x="677" y="138" width="8" height="10" fill="#EF4444"/>
+  <rect x="667" y="146" width="8" height="8" fill="#22C55E"/>
+  <rect x="677" y="146" width="8" height="8" fill="#EF4444"/>
   <rect x="692" y="136" width="10" height="8" rx="1.5" fill="#E2E8F0"/>
   <rect x="692" y="147" width="10" height="8" rx="1.5" fill="#E2E8F0"/>
   <rect x="668" y="160" width="9" height="9" rx="1.5" fill="#EF4444"/>
@@ -109,8 +109,8 @@
   <rect x="644" y="280" width="272" height="84" rx="10" fill="#F8FAFC" stroke="#4F46E5" stroke-width="1.5"/>
   <rect x="660" y="293" width="54" height="58" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
   <rect x="665" y="299" width="22" height="20" rx="2" fill="#0F172A" stroke="#22D3EE" stroke-width="0.8"/>
-  <rect x="667" y="301" width="8" height="10" fill="#22C55E"/>
-  <rect x="677" y="301" width="8" height="10" fill="#EF4444"/>
+  <rect x="667" y="309" width="8" height="8" fill="#22C55E"/>
+  <rect x="677" y="309" width="8" height="8" fill="#EF4444"/>
   <rect x="692" y="299" width="10" height="8" rx="1.5" fill="#E2E8F0"/>
   <rect x="692" y="310" width="10" height="8" rx="1.5" fill="#E2E8F0"/>
   <rect x="668" y="323" width="9" height="9" rx="1.5" fill="#EF4444"/>
