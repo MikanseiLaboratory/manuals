@@ -373,7 +373,7 @@ vMix モードの `Cut mode`、`Cut: when`、`Auto duration`、`Custom button fu
 | ATEM | Custom 1〜4 | 選択中の M/E で PGM 入力 = 赤（96,0,0）、PRV 入力 = 緑（0,96,0）。どちらでもなければ Always-on ON で白32、OFF で消灯 |
 | 共通 | メニューの UI ヒント | ティール（0,96,96）を最優先で表示 |
 
-- Always-on は `Settings → [Cut] Always-on: ON/OFF` でモードごとに別々に設定・保存します。既定値は vMix OFF、ATEM ON です。
+- Always-on は `Settings → [Cut] Always-on: ON/OFF` でモードごとに別々に設定・保存します。既定値は vMix / ATEM とも ON です。
 - ATEM の PGM / PRV の色は `Settings → [2] Target ME` で選んだ M/E に追従します。Target ME が接続台数の範囲外（Unavailable）のときはタリーを表示しません。
 - `Settings → [3] C Keys` で Shift 側を `PRV 5-8` / `PGM 5-8` に設定している場合、Shift を押している間だけ Custom 1〜4 は入力 5〜8 のタリーを表示します。
 - vMix の PGM / PRV タリーは、Custom button function が `Preview Input` / `CutDirect` のときだけ有効です。Stinger / Overlay / Transition Buttons では押下白＋Always-on の点灯のままです。
