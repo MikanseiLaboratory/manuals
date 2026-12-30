@@ -315,6 +315,7 @@ Mixによる制約や各Functionの詳細は、vMix公式の[Shortcut Function R
 
 - `Preview Input`: Custom 1～4 は入力 1～4、Shift+Custom 1～4 は入力 5～8 を Preview に送ります。
 - `Cut Input`: Custom 1～4 は入力 1～4、Shift+Custom 1～4 は入力 5～8 を Cut で Program に送ります（vMix の `Cut` に `Input=` を指定。`CutDirect` ではありません）。
+- `Cut Input` では vMix が Cut 中に一時的な Preview 変化を送ることがありますが、本機はその中間状態を表示せず、最終状態だけを表示します。
 - vMix へは `FUNCTION PreviewInput Input=N` / `FUNCTION Cut Input=N` を送ります。Mix 2～16 では末尾に `&Mix=M`（Mix 2 は `Mix=1`）が付きます。
 - 全 Mix の Program / Preview は vMix の `ACTS` 購読と接続直後の取得でキャッシュされ、Mix を切り替えても問い合わせ直しは不要です。
 
