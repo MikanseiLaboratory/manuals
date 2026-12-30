@@ -162,7 +162,7 @@ ATEM IP の初期値は `192.168.1.10` です。
 
 | 表示項目 | 内容 | 補足 |
 | :--- | :--- | :--- |
-| PRV / PGM | プレビュー・プログラムの入力番号 | 画面上部に大きく表示 |
+| PRV / PGM | プレビュー・プログラムの入力名。取得できない場合は入力番号 | 画面上部に大きく表示。入力名表示時は下に `SRC 1` のように元番号も表示。番号は ACTS で即時更新し、入力名は XMLTEXT で一度取得してキャッシュ |
 | Mix | `Main` または `Mix 2`～`Mix 16` | 操作対象のMix |
 | Status | `connected` / `disconnected` | vMixとの接続状態（接続時は緑、切断時は赤） |
 | Controller IP | 本機のIPv4 | DHCP取得中は黄字で `IP (DHCP...):`、失敗時は赤字で `IP (DHCP failed):` |
@@ -258,7 +258,7 @@ LAN と USB を選択します。保存すると再起動します。
 | 2 | Cut: when | `Press`（押下時） / `Release`（リリース時） |
 | 3 | Auto: when | 同上 |
 | 4 | Custom 1-4: when | 同上 |
-| 5 | Custom button function | Main: `Stinger` / `Overlay` / `Transition Buttons` / `Preview Input` / `Cut` / `CutDirect`。Mix 2～16: `Stinger` / `Preview Input` / `Cut` |
+| 5 | Custom button function | Main: `Stinger` / `Overlay` / `Transition Buttons` / `Preview Input` / `CutDirect`。Mix 2～16: `Stinger` / `Preview Input` |
 | 6 | Auto type | Auto ボタン用のトランジション種別 |
 | 7 | Auto type (Shift) | Shift+Auto 用 |
 | 8 | Auto duration | Auto Transitionの時間（10ms単位） |
@@ -307,18 +307,16 @@ ATEM モードには USB メニュー、vMix IP、Link Mode、Transition Setting
 | 対象Mix | Main Mix, Mix 2～16 | デフォルトは Main Mixを使用。 | Main以外の場合に一部の動作が変更 |
 | Cut動作 | `Cut`, `CutDirect` | Main Mix のみ。Mix 2～16 は `Cut` 固定 | `Cut`はPreviewとProgramを入れ替え。`CutDirect`ではProgramのみ変更 |
 | Auto | トランジション種別・継続時間 | 通常とShiftで別々に設定可能 | |
-| Custom button function| カスタムボタンの動作内容 | `Stinger`で`Stinger1~8`, `Overlay`で`OverlayInput1~8`, `Transition buttons`で`Transition1~4`(Shift非対応)を起動。`Overlay`,`Transition buttons`,`CutDirect`はMix2~16指定時は使用不可能。`Preview Input`は`PreviewInput`、`Cut`は`Cut`、`CutDirect`は`CutDirect`をInput指定で起動。 | Transition1~4の際はvMixのUI上のトランジションボタンを起動 |
+| Custom button function| カスタムボタンの動作内容 | `Stinger`で`Stinger1~8`, `Overlay`で`OverlayInput1~8`, `Transition buttons`で`Transition1~4`(Shift非対応)を起動。`Overlay`,`Transition buttons`,`CutDirect`はMix2~16指定時は使用不可能。`Preview Input`は`PreviewInput`、`CutDirect`は`CutDirect`をInput指定で起動。 | Transition1~4の際はvMixのUI上のトランジションボタンを起動 |
 
 Mixによる制約や各Functionの詳細は、vMix公式の[Shortcut Function Reference](https://www.vmix.com/help29/ShortcutFunctionReference.html)を参照してください。
 
-#### Preview Input / Cut / CutDirect
+#### Preview Input / CutDirect
 
 - `Preview Input`: Custom 1～4 は入力 1～4、Shift+Custom 1～4 は入力 5～8 を Preview に送ります。
-- `Cut`: Custom 1～4 は入力 1～4、Shift+Custom 1～4 は入力 5～8 を `Cut` で Program に送ります。vMix へは `FUNCTION Cut Input=N` を送ります。
 - `CutDirect`: Custom 1～4 は入力 1～4、Shift+Custom 1～4 は入力 5～8 を `CutDirect` で Program に送ります。vMix へは `FUNCTION CutDirect Input=N` を送ります。Preview は変更しません。
-- `Cut` では vMix が Cut 中に一時的な Preview 変化を送ることがありますが、本機はライブサマリーを約50msデバウンスして描画するため、その中間状態を表示せず最終状態だけを表示します。
-- `Cut` / `Preview Input` は Mix 2～16 でも選択でき、末尾に `&Mix=M` が付きます。`CutDirect` は Mix パラメータ非対応のため Main Mix のみです。
-- vMix へは `FUNCTION PreviewInput Input=N` / `FUNCTION Cut Input=N` / `FUNCTION CutDirect Input=N` を送ります。`Preview Input` / `Cut` の Mix 2～16 では末尾に `&Mix=M`（Mix 2 は `Mix=1`）が付きます。
+- `Preview Input` は Mix 2～16 でも選択でき、末尾に `&Mix=M` が付きます。`CutDirect` は Mix パラメータ非対応のため Main Mix のみです。
+- vMix へは `FUNCTION PreviewInput Input=N` / `FUNCTION CutDirect Input=N` を送ります。`Preview Input` の Mix 2～16 では末尾に `&Mix=M`（Mix 2 は `Mix=1`）が付きます。
 - 全 Mix の Program / Preview は vMix の `ACTS` 購読と接続直後の取得でキャッシュされ、Mix を切り替えても問い合わせ直しは不要です。
 
 <a id="section-4-6"></a>
@@ -365,14 +363,14 @@ vMix モードの `Cut mode`、`Cut: when`、`Auto duration`、`Custom button fu
 | モード | キー | 点灯 |
 | :--- | :--- | :--- |
 | vMix | すべて | 押している間だけ白く点灯（Always-on ON では非押下も淡い白） |
-| vMix | Custom 1〜4（Preview Input / Cut / CutDirect 選択時） | 選択 Mix の PGM 入力 = 赤、PRV 入力 = 緑。Shift 押下中は入力 5〜8 のタリー |
+| vMix | Custom 1〜4（Preview Input / CutDirect 選択時） | 選択 Mix の PGM 入力 = 赤、PRV 入力 = 緑。Shift 押下中は入力 5〜8 のタリー |
 | ATEM | MENU / BACK / CUT / AUTO | 常時白く点灯 |
 | ATEM | SHIFT | 常時白く点灯し、押している間だけ明るい白 |
 | ATEM | Custom 1〜4 | 選択中の M/E で PGM の入力 = 赤、PRV の入力 = 緑。どちらでもなければ白 |
 
 - ATEM の PGM / PRV の色は `Settings → [2] Target ME` で選んだ M/E に追従します。
 - `Settings → [3] C Keys` で Shift 側を `PRV 5-8` / `PGM 5-8` に設定している場合、Shift を押している間だけ Custom 1〜4 は入力 5〜8 のタリーを表示します。
-- vMix の PGM / PRV タリーは、Custom button function が `Preview Input` / `Cut` / `CutDirect` のときだけ有効です。Stinger / Overlay / Transition Buttons では押下白＋Always-on の点灯のままです。
+- vMix の PGM / PRV タリーは、Custom button function が `Preview Input` / `CutDirect` のときだけ有効です。Stinger / Overlay / Transition Buttons では押下白＋Always-on の点灯のままです。
 - vMix の入力タリーは、全 Mix の `ACTS` キャッシュを毎フレーム参照します。設定変更・Shift 押下・Mix 変更は次のフレームから追従します。
 
 ---
@@ -408,7 +406,7 @@ vMix モードの `Cut mode`、`Cut: when`、`Auto duration`、`Custom button fu
   A2. USBモードの場合、「データ通信 & 給電用」ポートに接続し、ネットワークアダプターとして認識されているか確認してください。LANモードの場合は Status 画面の vMix IP を確認してください。
 
 - Q3. Mix 2~16で Cut や Custom の種別が変えられません。  
-  A3. Mix 2～16 では Cut mode は `Cut` 固定です。Custom button function は `Stinger` / `Preview Input` / `Cut` が選択でき、`Overlay` / `Transition Buttons` / `CutDirect` は Main Mix のみです。
+  A3. Mix 2～16 では Cut mode は `Cut` 固定です。Custom button function は `Stinger` / `Preview Input` が選択でき、`Overlay` / `Transition Buttons` / `CutDirect` は Main Mix のみです。
 
 - Q4. ATEM に接続ができません。  
   A4. `Settings → LAN → 1: ATEM IP` が ATEM 本体の IP と一致しているか、メイン画面の `Status` が `ready` になるかを確認してください。
