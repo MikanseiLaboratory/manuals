@@ -144,16 +144,7 @@
 
 本機の筐体内部には **USB ハブ回路** を内蔵しています。PC と「データ USB」ポートを接続すると、内部の USB ハブ経由で Iryx 本体へ接続されると同時に、左側面の **「USB ハブアウト」ポート** も外部機器用の USB ハブとして利用できます。
 
-```mermaid
-flowchart LR
-    PC["PC<br/>(Windows 11)"] <-->|"USB-C"| DataUSB["データ USB<br/>(LAN 側・左から3番目)"]
-    subgraph SW01["Iryx SW-01 内部"]
-        DataUSB <--> Hub["内蔵 USB ハブ回路"]
-        Hub <--> Core["Iryx 本体<br/>(制御 / 内蔵USBストレージ)"]
-        Hub <--> HubOut["USB ハブアウト<br/>(左側面)"]
-    end
-    HubOut <-->|"USB-C"| Periph["周辺 USB 機器<br/>(コントロールパネル等)"]
-```
+![内蔵 USB ハブ機能の仕組み](./assets/sw01/usb-hub-diagram.svg)
 
 - PC 側の USB ポートが限られる現場でも、本機を経由して他の USB 機器を1台増設できます。
 - 消費電力の大きい周辺機器（外付け SSD やバスパワー駆動の高負荷機器など）を接続すると動作が不安定になる場合があります。必要に応じてセルフパワー機器や別途給電をご利用ください。
@@ -179,25 +170,7 @@ flowchart LR
 
 お使いの環境に合わせて、次の3通りから接続方法を選んでください。
 
-```mermaid
-flowchart TB
-    subgraph PatternA["A. vMix × USB 接続（PC 直結）"]
-        direction LR
-        PC_A["vMix PC<br/>(Windows 11)<br/>172.31.x.2"] <-->|"USB-C<br/>(データ通信 & 給電ポート)"| SW_A["SW-01<br/>172.31.x.1"]
-    end
-
-    subgraph PatternB["B. vMix × 有線 LAN 接続"]
-        direction LR
-        PC_B["vMix PC"] <-->|"LAN"| HUB_B["スイッチングハブ<br/>(1Gbps 以下 / PoE 推奨)"]
-        HUB_B <-->|"LAN (通信 + PoE給電)"| SW_B["SW-01<br/>(vMix モード)"]
-    end
-
-    subgraph PatternC["C. ATEM × 有線 LAN 接続（出荷時モード）"]
-        direction LR
-        ATEM_C["Blackmagic ATEM<br/>(例: 192.168.1.10)"] <-->|"LAN"| HUB_C["スイッチングハブ<br/>(1Gbps 以下 / PoE 推奨)"]
-        HUB_C <-->|"LAN (通信 + PoE給電)"| SW_C["SW-01<br/>(ATEM モード)"]
-    end
-```
+![接続パターン早見図](./assets/sw01/connection-guide.svg)
 
 <a id="section-4-1"></a>
 

@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="568" viewBox="0 0 960 568" role="img" aria-label="Iryx Transition Control SW-01 接続パターン早見図">
+  <defs>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0D9488"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="4" y="4" width="952" height="560" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="4" y="4" width="952" height="48" rx="16" fill="#0F172A"/>
+  <rect x="4" y="36" width="952" height="16" fill="#0F172A"/>
+  <text x="28" y="34" class="font" font-size="16" font-weight="700" fill="#F8FAFC">接続パターン早見図（お使いの環境に合わせて選択）</text>
+  <text x="932" y="33" text-anchor="end" class="font" font-size="12" fill="#94A3B8">USB 直結 / 有線 LAN（PoE 給電対応）</text>
+
+  <!-- ==================== PATTERN A: vMix × USB ==================== -->
+  <rect x="24" y="68" width="912" height="148" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <rect x="40" y="82" width="232" height="24" rx="12" fill="#2563EB"/>
+  <text x="156" y="98" text-anchor="middle" class="font" font-size="12" font-weight="700" fill="#FFFFFF">A. vMix × USB 接続（PC 直結）</text>
+  <text x="284" y="98" class="font" font-size="11.5" fill="#475569">ケーブル1本で即接続・ネットワーク設定不要</text>
+
+  <!-- Node A1: PC -->
+  <rect x="48" y="118" width="218" height="82" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="64" y="130" width="52" height="36" rx="4" fill="#1E293B"/>
+  <rect x="68" y="134" width="20" height="13" fill="#052E16" stroke="#22C55E" stroke-width="0.9"/>
+  <rect x="92" y="134" width="20" height="13" fill="#450A0A" stroke="#EF4444" stroke-width="0.9"/>
+  <rect x="68" y="151" width="44" height="10" fill="#334155"/>
+  <path d="M 58 170 L 122 170 L 118 176 L 62 176 Z" fill="#94A3B8"/>
+  <text x="132" y="146" class="font" font-size="12.5" font-weight="700" fill="#0F172A">vMix PC</text>
+  <text x="132" y="163" class="font" font-size="10.5" fill="#475569">Windows 11</text>
+  <text x="132" y="180" class="mono" font-size="10.5" font-weight="700" fill="#2563EB">172.31.x.2</text>
+
+  <!-- Cable A -->
+  <line x1="274" y1="159" x2="634" y2="159" stroke="#2563EB" stroke-width="3" marker-start="url(#arrBlue)" marker-end="url(#arrBlue)"/>
+  <rect x="348" y="132" width="216" height="44" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="456" y="150" text-anchor="middle" class="font" font-size="11.5" font-weight="700" fill="#1D4ED8">USB-C ケーブル（データ転送対応）</text>
+  <text x="456" y="167" text-anchor="middle" class="font" font-size="10" fill="#1E40AF">⑦ データ USB へ接続（通信 ＋ 給電）</text>
+
+  <!-- Node A2: SW-01 -->
+  <rect x="644" y="118" width="272" height="82" rx="10" fill="#F8FAFC" stroke="#2563EB" stroke-width="1.5"/>
+  <!-- Mini SW-01 Icon -->
+  <rect x="660" y="130" width="54" height="58" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
+  <rect x="665" y="136" width="22" height="20" rx="2" fill="#0F172A" stroke="#22D3EE" stroke-width="0.8"/>
+  <rect x="667" y="138" width="8" height="10" fill="#22C55E"/>
+  <rect x="677" y="138" width="8" height="10" fill="#EF4444"/>
+  <rect x="692" y="136" width="10" height="8" rx="1.5" fill="#E2E8F0"/>
+  <rect x="692" y="147" width="10" height="8" rx="1.5" fill="#E2E8F0"/>
+  <rect x="668" y="160" width="9" height="9" rx="1.5" fill="#EF4444"/>
+  <rect x="679" y="160" width="9" height="9" rx="1.5" fill="#22C55E"/>
+  <rect x="690" y="160" width="9" height="9" rx="1.5" fill="#E2E8F0"/>
+  <rect x="701" y="160" width="9" height="9" rx="1.5" fill="#E2E8F0"/>
+  <rect x="673" y="172" width="9" height="9" rx="1.5" fill="#94A3B8"/>
+  <rect x="684" y="172" width="9" height="9" rx="1.5" fill="#E2E8F0"/>
+  <rect x="695" y="172" width="9" height="9" rx="1.5" fill="#E2E8F0"/>
+  <text x="728" y="144" class="font" font-size="12.5" font-weight="700" fill="#0F172A">Iryx SW-01</text>
+  <text x="728" y="161" class="font" font-size="10.5" fill="#475569">vMix モード / Link: USB</text>
+  <text x="728" y="178" class="mono" font-size="10.5" font-weight="700" fill="#2563EB">172.31.x.1（自動割当）</text>
+
+  <!-- ==================== PATTERN B: vMix × LAN ==================== -->
+  <rect x="24" y="230" width="912" height="152" rx="12" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+  <rect x="40" y="244" width="232" height="24" rx="12" fill="#4F46E5"/>
+  <text x="156" y="260" text-anchor="middle" class="font" font-size="12" font-weight="700" fill="#FFFFFF">B. vMix × 有線 LAN 接続</text>
+  <text x="284" y="260" class="font" font-size="11.5" fill="#475569">離れた PC の操作や PoE 給電による省配線に最適</text>
+
+  <!-- Node B1: vMix PC -->
+  <rect x="48" y="280" width="188" height="84" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="62" y="294" width="48" height="34" rx="4" fill="#1E293B"/>
+  <rect x="66" y="298" width="18" height="12" fill="#052E16" stroke="#22C55E" stroke-width="0.9"/>
+  <rect x="88" y="298" width="18" height="12" fill="#450A0A" stroke="#EF4444" stroke-width="0.9"/>
+  <rect x="66" y="314" width="40" height="9" fill="#334155"/>
+  <path d="M 56 332 L 116 332 L 112 338 L 60 338 Z" fill="#94A3B8"/>
+  <text x="124" y="312" class="font" font-size="12.5" font-weight="700" fill="#0F172A">vMix PC</text>
+  <text x="124" y="330" class="font" font-size="10.5" fill="#475569">同一ネットワーク</text>
+
+  <!-- Cable B1 -->
+  <line x1="242" y1="322" x2="322" y2="322" stroke="#4F46E5" stroke-width="2.6" marker-start="url(#arrIndigo)" marker-end="url(#arrIndigo)"/>
+  <text x="282" y="312" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#4338CA">LAN</text>
+
+  <!-- Node B2: PoE Switch -->
+  <rect x="330" y="280" width="208" height="84" rx="10" fill="#EEF2FF" stroke="#818CF8" stroke-width="1.3"/>
+  <!-- Switch Graphic -->
+  <rect x="352" y="292" width="164" height="24" rx="4" fill="#1E293B"/>
+  <rect x="364" y="299" width="12" height="10" rx="1.5" fill="#38BDF8"/>
+  <rect x="382" y="299" width="12" height="10" rx="1.5" fill="#38BDF8"/>
+  <rect x="400" y="299" width="12" height="10" rx="1.5" fill="#64748B"/>
+  <rect x="418" y="299" width="12" height="10" rx="1.5" fill="#64748B"/>
+  <rect x="436" y="299" width="12" height="10" rx="1.5" fill="#64748B"/>
+  <circle cx="496" cy="304" r="3" fill="#22C55E"/>
+  <text x="434" y="336" text-anchor="middle" class="font" font-size="11.5" font-weight="700" fill="#1E1B4B">スイッチングハブ</text>
+  <text x="434" y="352" text-anchor="middle" class="font" font-size="10" fill="#4338CA">1Gbps 以下 / PoE 対応推奨</text>
+
+  <!-- Cable B2 -->
+  <line x1="544" y1="322" x2="636" y2="322" stroke="#4F46E5" stroke-width="3" marker-start="url(#arrIndigo)" marker-end="url(#arrIndigo)"/>
+  <text x="590" y="308" text-anchor="middle" class="font" font-size="10" font-weight="700" fill="#4338CA">LAN 1本</text>
+  <text x="590" y="340" text-anchor="middle" class="font" font-size="9.5" fill="#4F46E5">通信 ＋ PoE</text>
+
+  <!-- Node B3: SW-01 -->
+  <rect x="644" y="280" width="272" height="84" rx="10" fill="#F8FAFC" stroke="#4F46E5" stroke-width="1.5"/>
+  <rect x="660" y="293" width="54" height="58" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
+  <rect x="665" y="299" width="22" height="20" rx="2" fill="#0F172A" stroke="#22D3EE" stroke-width="0.8"/>
+  <rect x="667" y="301" width="8" height="10" fill="#22C55E"/>
+  <rect x="677" y="301" width="8" height="10" fill="#EF4444"/>
+  <rect x="692" y="299" width="10" height="8" rx="1.5" fill="#E2E8F0"/>
+  <rect x="692" y="310" width="10" height="8" rx="1.5" fill="#E2E8F0"/>
+  <rect x="668" y="323" width="9" height="9" rx="1.5" fill="#EF4444"/>
+  <rect x="679" y="323" width="9" height="9" rx="1.5" fill="#22C55E"/>
+  <rect x="690" y="323" width="9" height="9" rx="1.5" fill="#E2E8F0"/>
+  <rect x="701" y="323" width="9" height="9" rx="1.5" fill="#E2E8F0"/>
+  <rect x="673" y="335" width="9" height="9" rx="1.5" fill="#94A3B8"/>
+  <rect x="684" y="335" width="9" height="9" rx="1.5" fill="#E2E8F0"/>
+  <rect x="695" y="335" width="9" height="9" rx="1.5" fill="#E2E8F0"/>
+  <text x="728" y="306" class="font" font-size="12.5" font-weight="700" fill="#0F172A">Iryx SW-01</text>
+  <text x="728" y="323" class="font" font-size="10.5" fill="#475569">vMix モード / Link: LAN</text>
+  <text x="728" y="340" class="font" font-size="9.8" fill="#64748B">※PoE 非対応時は USB-C でも給電</text>
+
+  <!-- ==================== PATTERN C: ATEM × LAN ==================== -->
+  <rect x="24" y="396" width="912" height="152" rx="12" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.5"/>
+  <rect x="40" y="410" width="272" height="24" rx="12" fill="#0D9488"/>
+  <text x="176" y="426" text-anchor="middle" class="font" font-size="12" font-weight="700" fill="#FFFFFF">C. ATEM × 有線 LAN 接続（出荷時モード）</text>
+  <text x="324" y="426" class="font" font-size="11.5" fill="#475569">ATEM とは LAN 経由で接続（USB は給電専用）</text>
+
+  <!-- Node C1: ATEM Switcher -->
+  <rect x="48" y="446" width="188" height="84" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <!-- 1U Rack Switcher Graphic -->
+  <rect x="62" y="458" width="160" height="26" rx="4" fill="#1E293B"/>
+  <rect x="70" y="463" width="24" height="16" rx="2" fill="#0F172A" stroke="#475569" stroke-width="0.9"/>
+  <rect x="102" y="465" width="7" height="5" rx="1" fill="#22C55E"/>
+  <rect x="112" y="465" width="7" height="5" rx="1" fill="#22C55E"/>
+  <rect x="122" y="465" width="7" height="5" rx="1" fill="#64748B"/>
+  <rect x="132" y="465" width="7" height="5" rx="1" fill="#64748B"/>
+  <rect x="102" y="473" width="7" height="5" rx="1" fill="#EF4444"/>
+  <rect x="112" y="473" width="7" height="5" rx="1" fill="#64748B"/>
+  <rect x="122" y="473" width="7" height="5" rx="1" fill="#64748B"/>
+  <rect x="132" y="473" width="7" height="5" rx="1" fill="#64748B"/>
+  <circle cx="206" cy="471" r="4" fill="#94A3B8"/>
+  <text x="142" y="502" text-anchor="middle" class="font" font-size="12" font-weight="700" fill="#0F172A">Blackmagic ATEM</text>
+  <text x="142" y="519" text-anchor="middle" class="mono" font-size="10" fill="#0F766E">初期接続先: 192.168.1.10</text>
+
+  <!-- Cable C1 -->
+  <line x1="242" y1="488" x2="322" y2="488" stroke="#0D9488" stroke-width="2.6" marker-start="url(#arrTeal)" marker-end="url(#arrTeal)"/>
+  <text x="282" y="478" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#0F766E">LAN</text>
+
+  <!-- Node C2: PoE Switch -->
+  <rect x="330" y="446" width="208" height="84" rx="10" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.3"/>
+  <rect x="352" y="458" width="164" height="24" rx="4" fill="#1E293B"/>
+  <rect x="364" y="465" width="12" height="10" rx="1.5" fill="#14B8A6"/>
+  <rect x="382" y="465" width="12" height="10" rx="1.5" fill="#14B8A6"/>
+  <rect x="400" y="465" width="12" height="10" rx="1.5" fill="#64748B"/>
+  <rect x="418" y="465" width="12" height="10" rx="1.5" fill="#64748B"/>
+  <rect x="436" y="465" width="12" height="10" rx="1.5" fill="#64748B"/>
+  <circle cx="496" cy="470" r="3" fill="#22C55E"/>
+  <text x="434" y="502" text-anchor="middle" class="font" font-size="11.5" font-weight="700" fill="#134E4A">スイッチングハブ</text>
+  <text x="434" y="518" text-anchor="middle" class="font" font-size="10" fill="#0F766E">1Gbps 以下 / PoE 対応推奨</text>
+
+  <!-- Cable C2 -->
+  <line x1="544" y1="488" x2="636" y2="488" stroke="#0D9488" stroke-width="3" marker-start="url(#arrTeal)" marker-end="url(#arrTeal)"/>
+  <text x="590" y="474" text-anchor="middle" class="font" font-size="10" font-weight="700" fill="#0F766E">LAN 1本</text>
+  <text x="590" y="506" text-anchor="middle" class="font" font-size="9.5" fill="#0D9488">通信 ＋ PoE</text>
+
+  <!-- Node C3: SW-01 -->
+  <rect x="644" y="446" width="272" height="84" rx="10" fill="#F8FAFC" stroke="#0D9488" stroke-width="1.5"/>
+  <rect x="660" y="459" width="54" height="58" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
+  <rect x="665" y="465" width="22" height="20" rx="2" fill="#0F172A" stroke="#22D3EE" stroke-width="0.8"/>
+  <rect x="667" y="473" width="8" height="8" fill="#22C55E"/>
+  <rect x="677" y="473" width="8" height="8" fill="#EF4444"/>
+  <rect x="692" y="465" width="10" height="8" rx="1.5" fill="#E2E8F0"/>
+  <rect x="692" y="476" width="10" height="8" rx="1.5" fill="#E2E8F0"/>
+  <rect x="668" y="489" width="9" height="9" rx="1.5" fill="#22C55E"/>
+  <rect x="679" y="489" width="9" height="9" rx="1.5" fill="#EF4444"/>
+  <rect x="690" y="489" width="9" height="9" rx="1.5" fill="#E2E8F0"/>
+  <rect x="701" y="489" width="9" height="9" rx="1.5" fill="#E2E8F0"/>
+  <rect x="673" y="501" width="9" height="9" rx="1.5" fill="#94A3B8"/>
+  <rect x="684" y="501" width="9" height="9" rx="1.5" fill="#E2E8F0"/>
+  <rect x="695" y="501" width="9" height="9" rx="1.5" fill="#E2E8F0"/>
+  <text x="728" y="472" class="font" font-size="12.5" font-weight="700" fill="#0F172A">Iryx SW-01</text>
+  <text x="728" y="489" class="font" font-size="10.5" fill="#475569">ATEM モード（出荷時）</text>
+  <text x="728" y="506" class="font" font-size="9.8" fill="#B45309">※USB は給電専用（PC 非認識）</text>
+</svg>
