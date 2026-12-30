@@ -1,8 +1,6 @@
 # Iryx Transition Control SW-01 取扱説明書
 
-<p align="center">
-  <img src="./assets/sw01/product-top.jpg" alt="Iryx Transition Control SW-01 本体" width="460">
-</p>
+![Iryx Transition Control SW-01 ワイヤーフレーム外観図](./assets/sw01/hero-wireframe.svg)
 
 **vMix / Blackmagic ATEM 対応 トランジションコントローラー**
 
