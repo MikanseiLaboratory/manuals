@@ -179,8 +179,8 @@ ATEM IP の初期値は `192.168.1.10` です。
 | Controller IP | 本機のIPv4 | DHCP取得中は黄字で `IP (DHCP...):`、失敗時は赤字で `IP (DHCP failed):` |
 | ATEM IP | 接続先ATEMのIP | 設定値 |
 | Next | 次に実行されるトランジション | `Next: Mix 25f` のように種別とレート（フレーム）を表示 |
-| TARGET ME | 操作対象のM/E | `ME 1 / 2` のように、選択中のM/EとATEMが持つM/E数を表示 |
-| PRV / PGM | プレビュー・プログラムの入力番号 | 選択中のM/Eの現在入力（左がPRV、右がPGM） |
+| TARGET ME | 操作対象のM/E | `M/E: 2` のように設定中のM/Eを表示。接続台数に存在しない場合は `M/E: 2 (Unavailable)` と赤字で表示 |
+| PRV / PGM | プレビュー・プログラムの入力名 | 選択中のM/Eの現在入力（左がPRV、右がPGM）。ATEMの `InPr` 名（例: `Camera 1`）を大きく表示し、下に `SRC 1` のように元番号を表示。名前が無い場合は番号のみ |
 | UP | 起動からの経過時間 | フッター右端に `UP 12m`、`UP 1h02m` のように表示 |
 
 <a id="section-4-3"></a>
@@ -194,11 +194,13 @@ ATEM IP の初期値は `192.168.1.10` です。
 | Custom 3 | 3行目の項目を選ぶ。編集画面では値を減らす |
 | Custom 4 | 4行目の項目を選ぶ。編集画面では値を増やす |
 | Auto | 決定（確認画面では1秒長押し） |
-| Cut | 5行目の項目を選ぶ（メインメニューの `[Cut] Switch to ...`） |
+| Cut | 5行目の項目を選ぶ（メインメニューでは `[Cut] Help (QR)`） |
 
 <a id="section-4-4"></a>
 
 ### 4.4 メニュー階層
+
+設定編集画面は `Auto` で確定します。再起動が不要な設定（ATEM Target ME、C Keys、Transition Settings など）は `Back` でも変更を保存して即時反映します。再起動が必要な設定（LAN Static IP、LAN IP Mode、Link Mode、USB DHCP、vMix IP、ATEM IP）は、画面のヒントに `save + reboot` と表示され、保存後に再起動します。
 
 以下のツリーは vMix モードのものです。ATEM モードのメニューは [4.4.7](#section-4-4-7) を参照してください。
 
@@ -228,9 +230,9 @@ Settings（System）の入口は次のとおりです。
 
 #### 4.4.2 LAN 配下（vMix モード）
 
-- 1: vMix IP → vMix の IP を編集
-- 2: IP: DHCP または Static → LAN IP モードの切替と適用（待機中は `(waiting)`、失敗時は `(failed)` が付きます）
-- 3: Static IP → 固定IPの編集と適用
+- 1: vMix IP → vMix の IP を編集。保存すると再起動します
+- 2: IP: DHCP または Static → LAN IP モードの切替と保存（再起動）。待機中は `(waiting)`、失敗時は `(failed)` が付きます
+- 3: Static IP → 固定IPの編集と保存（再起動）
 
 ATEM モードでは 1 行目が `1: ATEM IP` に変わります（[4.4.7](#section-4-4-7)）。
 
@@ -239,7 +241,7 @@ ATEM モードでは 1 行目が `1: ATEM IP` に変わります（[4.4.7](#sect
 #### 4.4.3 USB 配下
 
 - 1: vMix IP → USBテザー時のPC側アドレスを表示（読み取り専用）
-- 2: USB DHCP → `172.31.x.0/30` の x を変更
+- 2: USB DHCP → `172.31.x.0/30` の x を変更。保存すると再起動します
 
 <a id="section-4-4-4"></a>
 
@@ -360,18 +362,23 @@ vMix モードの `Cut mode`、`Cut: when`、`Auto duration`、`Custom button fu
 
 ### 4.8 キー LED
 
-| モード | キー | 点灯 |
+| モード | キー・状態 | 点灯 |
 | :--- | :--- | :--- |
-| vMix | すべて | 押している間だけ白く点灯（Always-on ON では非押下も淡い白） |
-| vMix | Custom 1〜4（Preview Input / CutDirect 選択時） | 選択 Mix の PGM 入力 = 赤、PRV 入力 = 緑。Shift 押下中は入力 5〜8 のタリー |
-| ATEM | MENU / BACK / CUT / AUTO | 常時白く点灯 |
-| ATEM | SHIFT | 常時白く点灯し、押している間だけ明るい白 |
-| ATEM | Custom 1〜4 | 選択中の M/E で PGM の入力 = 赤、PRV の入力 = 緑。どちらでもなければ白 |
+| vMix | 押下中 | 白（64,64,64）。タリーより押下が優先 |
+| vMix | Custom 1〜4（Preview Input / CutDirect 選択時・非押下） | 選択 Mix の PGM 入力 = 赤（96,0,0）、PRV 入力 = 緑（0,96,0）。Shift 押下中は入力 5〜8 のタリー |
+| vMix | 上記以外の非押下 | Always-on ON なら淡い白（32,32,32）、OFF なら消灯 |
+| ATEM | MENU / BACK / CUT | Always-on ON なら白（32,32,32）、OFF なら消灯 |
+| ATEM | SHIFT | 非押下は消灯。押下中だけ明るい白（96,96,96） |
+| ATEM | AUTO | 通常は Always-on に従う（ON で白32、OFF で消灯）。Target ME でトランジション実行中は赤（96,0,0）。押下では色を変えない |
+| ATEM | Custom 1〜4 | 選択中の M/E で PGM 入力 = 赤（96,0,0）、PRV 入力 = 緑（0,96,0）。どちらでもなければ Always-on ON で白32、OFF で消灯 |
+| 共通 | メニューの UI ヒント | ティール（0,96,96）を最優先で表示 |
 
-- ATEM の PGM / PRV の色は `Settings → [2] Target ME` で選んだ M/E に追従します。
+- Always-on は `Settings → [Cut] Always-on: ON/OFF` でモードごとに別々に設定・保存します。既定値は vMix OFF、ATEM ON です。
+- ATEM の PGM / PRV の色は `Settings → [2] Target ME` で選んだ M/E に追従します。Target ME が接続台数の範囲外（Unavailable）のときはタリーを表示しません。
 - `Settings → [3] C Keys` で Shift 側を `PRV 5-8` / `PGM 5-8` に設定している場合、Shift を押している間だけ Custom 1〜4 は入力 5〜8 のタリーを表示します。
 - vMix の PGM / PRV タリーは、Custom button function が `Preview Input` / `CutDirect` のときだけ有効です。Stinger / Overlay / Transition Buttons では押下白＋Always-on の点灯のままです。
 - vMix の入力タリーは、全 Mix の `ACTS` キャッシュを毎フレーム参照します。設定変更・Shift 押下・Mix 変更は次のフレームから追従します。
+- LED の RGB 値は WS2812 へそのまま出力され、モードごとの輝度補正はありません。
 
 ---
 
